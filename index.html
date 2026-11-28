@@ -3,8 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="0cfw / hx — Console Modder, Hardware Hacker & Custom Firmware Enthusiast.">
-    <title>0cfw / hx — Console Modder &amp; Hardware Hacker</title>
+    <meta name="description" content="Étoile (hx) — Console Modder, Hardware Hacker & Custom Firmware Enthusiast.">
+    <title>Étoile (hx) — Console Modder &amp; Hardware Hacker</title>
     
     <!-- Tailwind CSS CDN -->
     <script src="https://cdn.tailwindcss.com"></script>
@@ -46,43 +46,258 @@
         }
     </script>
     <style>
+        /* Smooth Pastel-Neon Rainbow Flow Animation */
+        @keyframes rainbowFlow {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        /* Dynamic Accent Theme Variables (Rainbow default, Light Purple & Cyan options) */
+        :root,
+        [data-accent="rainbow"] {
+            --accent: #db2777;
+            --accent-hover: #be185d;
+            --accent-bright: #f472b6;
+            --accent-soft: rgba(244, 114, 182, 0.12);
+            --accent-border: rgba(236, 72, 153, 0.35);
+            --accent-glow: rgba(192, 132, 252, 0.25);
+            --accent-gradient-from: #ec4899;
+            --accent-gradient-via: #10b981;
+            --accent-gradient-to: #8b5cf6;
+            --accent-btn-text: #07090e;
+            --grid-line: rgba(192, 132, 252, 0.05);
+            --rainbow-grad: linear-gradient(120deg, #f472b6, #fbbf24, #34d399, #22d3ee, #c084fc, #f472b6);
+        }
+
+        .dark[data-accent="rainbow"],
+        .dark [data-accent="rainbow"] {
+            --accent: #f472b6;
+            --accent-hover: #f9a8d4;
+            --accent-bright: #f472b6;
+            --accent-soft: rgba(244, 114, 182, 0.12);
+            --accent-border: rgba(244, 114, 182, 0.35);
+            --accent-glow: rgba(192, 132, 252, 0.22);
+            --accent-gradient-from: #f472b6;
+            --accent-gradient-via: #34d399;
+            --accent-gradient-to: #c084fc;
+            --accent-btn-text: #07090e;
+            --grid-line: rgba(192, 132, 252, 0.06);
+        }
+
+        [data-accent="purple"] {
+            --accent: #9333ea;
+            --accent-hover: #7e22ce;
+            --accent-bright: #c084fc;
+            --accent-soft: rgba(168, 85, 247, 0.12);
+            --accent-border: rgba(168, 85, 247, 0.35);
+            --accent-glow: rgba(168, 85, 247, 0.22);
+            --accent-gradient-from: #a855f7;
+            --accent-gradient-via: #e879f9;
+            --accent-gradient-to: #c084fc;
+            --accent-btn-text: #ffffff;
+            --grid-line: rgba(147, 51, 234, 0.05);
+        }
+
+        .dark[data-accent="purple"],
+        .dark [data-accent="purple"] {
+            --accent: #c084fc;
+            --accent-hover: #d8b4fe;
+            --accent-bright: #d8b4fe;
+            --accent-soft: rgba(192, 132, 252, 0.12);
+            --accent-border: rgba(192, 132, 252, 0.35);
+            --accent-glow: rgba(192, 132, 252, 0.20);
+            --accent-gradient-from: #c084fc;
+            --accent-gradient-via: #f0abfc;
+            --accent-gradient-to: #e9d5ff;
+            --accent-btn-text: #09050f;
+            --grid-line: rgba(192, 132, 252, 0.06);
+        }
+
+        [data-accent="cyan"] {
+            --accent: #0891b2;
+            --accent-hover: #0e7490;
+            --accent-bright: #22d3ee;
+            --accent-soft: rgba(6, 182, 212, 0.12);
+            --accent-border: rgba(6, 182, 212, 0.35);
+            --accent-glow: rgba(6, 182, 212, 0.22);
+            --accent-gradient-from: #06b6d4;
+            --accent-gradient-via: #34d399;
+            --accent-gradient-to: #22d3ee;
+            --accent-btn-text: #ffffff;
+            --grid-line: rgba(16, 185, 129, 0.04);
+        }
+
+        .dark[data-accent="cyan"],
+        .dark [data-accent="cyan"] {
+            --accent: #22d3ee;
+            --accent-hover: #67e8f9;
+            --accent-bright: #67e8f9;
+            --accent-soft: rgba(34, 211, 238, 0.12);
+            --accent-border: rgba(34, 211, 238, 0.35);
+            --accent-glow: rgba(34, 211, 238, 0.20);
+            --accent-gradient-from: #22d3ee;
+            --accent-gradient-via: #34d399;
+            --accent-gradient-to: #67e8f9;
+            --accent-btn-text: #07090e;
+            --grid-line: rgba(6, 182, 212, 0.06);
+        }
+
         /* Subtle CRT / Cyber grid background pattern */
         .bg-cyber-grid {
             background-size: 32px 32px;
             background-image: 
-                linear-gradient(to right, rgba(16, 185, 129, 0.04) 1px, transparent 1px),
-                linear-gradient(to bottom, rgba(16, 185, 129, 0.04) 1px, transparent 1px);
+                linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+                linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
         }
-        .dark .bg-cyber-grid {
-            background-image: 
-                linear-gradient(to right, rgba(6, 182, 212, 0.06) 1px, transparent 1px),
-                linear-gradient(to bottom, rgba(6, 182, 212, 0.06) 1px, transparent 1px);
+
+        /* Theme Accent Utility Classes */
+        .theme-text {
+            color: var(--accent);
+        }
+        .theme-text-bright {
+            color: var(--accent-bright);
+        }
+        .theme-badge {
+            background-color: var(--accent-soft);
+            border-color: var(--accent-border);
+            color: var(--accent);
+        }
+        .theme-dot {
+            background-color: var(--accent);
+        }
+        .theme-logo-box {
+            border-color: var(--accent-border);
+            color: var(--accent-bright);
+        }
+        .dark .theme-logo-box {
+            background-color: var(--accent-soft);
+        }
+        .theme-logo-box:hover {
+            border-color: var(--accent);
+            box-shadow: 0 4px 14px var(--accent-glow);
+        }
+        .theme-gradient-text {
+            background-image: linear-gradient(to right, var(--accent-gradient-from), var(--accent-gradient-via), var(--accent-gradient-to));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+        .theme-btn-primary {
+            background-color: var(--accent);
+            color: var(--accent-btn-text);
+            box-shadow: 0 10px 25px -5px var(--accent-glow);
+        }
+        .theme-btn-primary:hover {
+            background-color: var(--accent-hover);
+        }
+        .theme-btn-subtle {
+            background-color: var(--accent-soft);
+            border-color: var(--accent-border);
+            color: var(--accent-bright);
+        }
+        .theme-btn-subtle:hover {
+            border-color: var(--accent-bright);
+        }
+        .theme-ambient-glow {
+            background-color: var(--accent-soft);
+        }
+
+        /* Rainbow Mode Overrides for Flowing Pastel-Neon Spectrum */
+        [data-accent="rainbow"] .theme-gradient-text,
+        [data-accent="rainbow"] .theme-cat-text,
+        [data-accent="rainbow"] .theme-text,
+        [data-accent="rainbow"] .theme-text-bright {
+            background-image: var(--rainbow-grad);
+            background-size: 260% 260%;
+            animation: rainbowFlow 6s ease infinite;
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        [data-accent="rainbow"] .theme-btn-primary {
+            background-image: var(--rainbow-grad);
+            background-size: 260% 260%;
+            animation: rainbowFlow 6s ease infinite;
+            color: #07090e;
+            box-shadow: 0 10px 28px -6px rgba(244, 114, 182, 0.35), 0 4px 16px -4px rgba(34, 211, 238, 0.25);
+        }
+        [data-accent="rainbow"] .theme-btn-primary:hover {
+            filter: brightness(1.06);
+        }
+
+        [data-accent="rainbow"] .theme-dot {
+            background-image: var(--rainbow-grad);
+            background-size: 260% 260%;
+            animation: rainbowFlow 4s ease infinite;
+        }
+
+        [data-accent="rainbow"] .theme-logo-box {
+            border-color: rgba(244, 114, 182, 0.45);
+            box-shadow: 0 0 14px rgba(192, 132, 252, 0.18), inset 0 0 10px rgba(34, 211, 238, 0.12);
+        }
+
+        [data-accent="rainbow"] .theme-badge {
+            background: linear-gradient(120deg, rgba(244, 114, 182, 0.10), rgba(52, 211, 153, 0.10), rgba(192, 132, 252, 0.10));
+            border-color: rgba(192, 132, 252, 0.40);
+            color: #9333ea;
+        }
+        .dark[data-accent="rainbow"] .theme-badge,
+        .dark [data-accent="rainbow"] .theme-badge {
+            color: #f5d0fe;
+        }
+
+        [data-accent="rainbow"] .theme-btn-subtle {
+            background: linear-gradient(120deg, rgba(244, 114, 182, 0.12), rgba(34, 211, 238, 0.12), rgba(192, 132, 252, 0.12));
+            border-color: rgba(192, 132, 252, 0.45);
+            color: #e879f9;
+        }
+        [data-accent="rainbow"] .theme-btn-subtle:hover {
+            border-color: #22d3ee;
+            color: #67e8f9;
+        }
+
+        [data-accent="rainbow"] .theme-ambient-glow {
+            background-image: linear-gradient(120deg, rgba(244, 114, 182, 0.14), rgba(52, 211, 153, 0.12), rgba(34, 211, 238, 0.14), rgba(192, 132, 252, 0.14));
+            background-size: 260% 260%;
+            animation: rainbowFlow 8s ease infinite;
         }
     </style>
 </head>
-<body class="bg-slate-50 text-slate-900 dark:bg-[#07090e] dark:text-slate-100 bg-cyber-grid transition-colors duration-300 antialiased selection:bg-cyan-500 selection:text-slate-950 flex flex-col min-h-screen">
+<body data-accent="rainbow" class="bg-slate-50 text-slate-900 dark:bg-[#07090e] dark:text-slate-100 bg-cyber-grid transition-colors duration-300 antialiased selection:bg-pink-400 selection:text-slate-950 flex flex-col min-h-screen">
 
     <!-- Top Navigation Bar -->
     <header class="sticky top-0 z-50 backdrop-blur-md bg-white/85 dark:bg-[#07090e]/85 border-b border-slate-200/80 dark:border-slate-800/80 transition-colors duration-300">
         <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
             <!-- Brand Logo -->
             <a href="#" class="flex items-center gap-3 group focus:outline-none">
-                <div class="w-9 h-9 rounded-xl bg-slate-900 dark:bg-cyan-500/10 border border-slate-700 dark:border-cyan-500/40 flex items-center justify-center text-cyan-400 font-mono font-bold text-sm shadow-sm group-hover:border-cyan-400 group-hover:shadow-cyan-500/20 transition-all">
+                <div class="w-9 h-9 rounded-xl bg-slate-900 border flex items-center justify-center font-mono font-bold text-sm shadow-sm transition-all theme-logo-box">
                     <i class="ph-bold ph-cpu text-lg"></i>
                 </div>
                 <span class="font-mono font-bold text-base sm:text-lg tracking-tight text-slate-900 dark:text-white">
-                    0cfw <span class="text-cyan-600 dark:text-cyan-400">//</span> hx
+                    0cfw <span class="text-slate-400 dark:text-slate-600 font-normal">|</span> hx <span class="theme-text transition-colors">✦</span>
                 </span>
             </a>
 
-            <!-- Navigation Links & Theme Toggle -->
-            <nav class="flex items-center gap-3">
+            <!-- Navigation Links & Theme Controls -->
+            <nav class="flex items-center gap-2.5 sm:gap-3">
+                <!-- Accent Color Switcher (Rainbow / Purple / Cyan) -->
+                <button 
+                    id="accent-toggle" 
+                    type="button" 
+                    aria-label="Switch Accent Color"
+                    class="inline-flex items-center gap-2 px-3 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-900/90 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-800 font-mono text-xs font-semibold transition-all focus:outline-none focus:ring-2 focus:ring-pink-400">
+                    <span id="accent-dot" class="w-2.5 h-2.5 rounded-full theme-dot transition-colors"></span>
+                    <span id="accent-label">Rainbow</span>
+                </button>
+
                 <!-- Dark/Light Theme Toggle -->
                 <button 
                     id="theme-toggle" 
                     type="button" 
                     aria-label="Toggle Color Theme"
-                    class="p-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-900/90 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-800 transition-all focus:outline-none focus:ring-2 focus:ring-cyan-500">
+                    class="p-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-900/90 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-800 transition-all focus:outline-none focus:ring-2 focus:ring-pink-400">
                     <i id="theme-icon-sun" class="ph ph-sun text-lg hidden dark:block text-amber-400"></i>
                     <i id="theme-icon-moon" class="ph ph-moon text-lg block dark:hidden text-slate-700"></i>
                 </button>
@@ -95,10 +310,10 @@
 
         <!-- Hero Section -->
         <section id="about" class="relative w-full overflow-hidden py-12 sm:py-20">
-            <!-- Neon Ambient Glow -->
+            <!-- Ambient Theme Glow -->
             <div class="absolute inset-0 -z-10 pointer-events-none flex justify-center">
-                <div class="w-[42rem] h-[22rem] bg-cyan-500/10 dark:bg-cyan-500/10 blur-3xl rounded-full -translate-y-8"></div>
-                <div class="w-[28rem] h-[18rem] bg-emerald-500/10 dark:bg-emerald-500/10 blur-3xl rounded-full translate-x-24 translate-y-12"></div>
+                <div class="w-[42rem] h-[22rem] theme-ambient-glow blur-3xl rounded-full -translate-y-8 transition-colors duration-300"></div>
+                <div class="w-[28rem] h-[18rem] theme-ambient-glow blur-3xl rounded-full translate-x-24 translate-y-12 transition-colors duration-300"></div>
             </div>
 
             <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -107,43 +322,37 @@
                     <!-- Left Column: Identity & Intro -->
                     <div class="lg:col-span-7 animate-fade-in-up">
                         <!-- Rooted Status Pill -->
-                        <div class="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-lg bg-emerald-500/10 border border-emerald-500/30 text-emerald-700 dark:text-emerald-400 text-xs font-mono font-semibold tracking-wide mb-6">
-                            <span class="w-2 h-2 rounded-full bg-emerald-500 animate-ping"></span>
+                        <div class="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-lg border text-xs font-mono font-semibold tracking-wide mb-6 theme-badge transition-colors duration-300">
+                            <span class="w-2 h-2 rounded-full theme-dot animate-ping"></span>
                             <span>[ STATUS: ROOTED // CFW READY ]</span>
                         </div>
 
                         <!-- Main Title -->
-                        <h1 class="text-4xl sm:text-6xl font-extrabold tracking-tight text-slate-900 dark:text-white leading-[1.1] mb-4 font-mono">
-                            0cfw <span class="text-transparent bg-clip-text bg-gradient-to-r from-cyan-500 via-emerald-400 to-cyan-400">/</span> hx
+                        <h1 class="text-4xl sm:text-6xl font-extrabold tracking-tight text-slate-900 dark:text-white leading-[1.1] mb-5 font-mono">
+                            Étoile <span class="theme-gradient-text">(hx)</span>
                         </h1>
-
-                        <!-- Subtitle -->
-                        <p class="text-base sm:text-lg font-mono text-cyan-700 dark:text-cyan-400 font-medium mb-5">
-                            Console Modder, Hardware Hacker &amp; Custom Firmware Enthusiast
-                        </p>
 
                         <!-- Bio Description -->
                         <p class="text-base sm:text-lg text-slate-600 dark:text-slate-400 leading-relaxed mb-8 max-w-2xl">
-                            Specializing in precision <span class="text-slate-900 dark:text-slate-200 font-medium">micro-soldering</span>, <span class="text-slate-900 dark:text-slate-200 font-medium">NAND dumping</span>, <span class="text-slate-900 dark:text-slate-200 font-medium">hardmods</span>, custom firmware (<span class="text-slate-900 dark:text-slate-200 font-medium">CFW</span>), and <span class="text-slate-900 dark:text-slate-200 font-medium">homebrew preservation</span>. Unlocking the full potential of retro and modern gaming hardware.
+                            Specializing in <span class="text-slate-900 dark:text-slate-200 font-medium">NAND dumping</span>, <span class="text-slate-900 dark:text-slate-200 font-medium">hardmods</span>, custom firmware (<span class="text-slate-900 dark:text-slate-200 font-medium">CFW</span>), and <span class="text-slate-900 dark:text-slate-200 font-medium">homebrew preservation</span>, unlocking the full potential of retro and modern gaming hardware.
                         </p>
 
-                        <!-- CTA Buttons -->
+                        <!-- CTA Button: Copy Discord Username -->
                         <div class="flex flex-wrap items-center gap-4">
-                            <a href="https://github.com" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-cyan-600 hover:bg-cyan-500 dark:bg-cyan-500 dark:hover:bg-cyan-400 text-white dark:text-slate-950 font-mono font-bold text-sm shadow-lg shadow-cyan-500/20 transition-all">
-                                <i class="ph-bold ph-wrench text-base"></i>
-                                <span>Explore Mods</span>
-                            </a>
-                            <!-- Replace href with your actual GitHub profile URL -->
-                            <a href="https://github.com" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-white hover:bg-slate-100 dark:bg-slate-900 dark:hover:bg-slate-800 text-slate-800 dark:text-slate-200 font-mono font-medium text-sm border border-slate-200 dark:border-slate-800 shadow-sm transition-all">
-                                <i class="ph-bold ph-github-logo text-lg text-cyan-600 dark:text-cyan-400"></i>
-                                <span>GitHub Profile</span>
-                            </a>
+                            <button 
+                                id="copy-discord-btn" 
+                                type="button" 
+                                class="inline-flex items-center gap-2.5 px-6 py-3.5 rounded-xl font-mono font-bold text-sm active:scale-[0.98] transition-all focus:outline-none theme-btn-primary">
+                                <i class="ph-bold ph-discord-logo text-lg"></i>
+                                <span>Discord</span>
+                                <i id="copy-discord-icon" class="ph-bold ph-copy text-base opacity-80"></i>
+                            </button>
                         </div>
                     </div>
 
                     <!-- Right Column: Interactive Console Boot / Payload Terminal -->
                     <div class="lg:col-span-5 animate-fade-in-up">
-                        <div class="rounded-2xl bg-[#0b0f17] border border-slate-800 shadow-2xl shadow-cyan-950/20 overflow-hidden">
+                        <div class="rounded-2xl bg-[#0b0f17] border border-slate-800 shadow-2xl overflow-hidden">
                             <!-- Terminal Title Bar -->
                             <div class="px-4 py-3 bg-slate-900/90 border-b border-slate-800 flex items-center justify-between">
                                 <div class="flex items-center gap-2">
@@ -156,7 +365,7 @@
                                     id="rerun-payload-btn" 
                                     type="button"
                                     title="Re-inject Payload"
-                                    class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-cyan-500/10 hover:bg-cyan-500/20 text-cyan-400 border border-cyan-500/30 text-[11px] font-mono transition-colors">
+                                    class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md border text-[11px] font-mono transition-colors theme-btn-subtle">
                                     <i class="ph-bold ph-play"></i>
                                     <span>Inject</span>
                                 </button>
@@ -169,7 +378,7 @@
                                 </div>
                                 <div class="pt-4 mt-4 border-t border-slate-800/80 flex items-center justify-between text-[11px] text-slate-500">
                                     <span>BAUD: 115200 8N1</span>
-                                    <span id="payload-status" class="text-emerald-400">PAYLOAD VERIFIED</span>
+                                    <span id="payload-status" class="theme-text-bright">PAYLOAD VERIFIED</span>
                                 </div>
                             </div>
                         </div>
@@ -181,49 +390,105 @@
 
     </main>
 
+    <!-- Toast Notification for Clipboard Copy -->
+    <div 
+        id="toast-notification" 
+        role="status" 
+        aria-live="polite"
+        class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 translate-y-3 transition-all duration-300">
+        <div class="flex items-center gap-2.5 px-4 py-3 rounded-xl bg-slate-900/95 dark:bg-[#0b0f17]/95 text-slate-100 border border-slate-700/80 shadow-xl backdrop-blur-md font-mono text-xs sm:text-sm whitespace-nowrap">
+            <i class="ph-bold ph-check-circle theme-text-bright text-base"></i>
+            <span id="toast-message">copied :P</span>
+        </div>
+    </div>
+
     <!-- Self-Contained Interactive JavaScript -->
     <script>
         (function() {
-            // 1. Dark-Mode-First Theme Toggle with LocalStorage persistence
+            // 1. Dark-Mode-First Theme Toggle & Accent Color Switcher (Rainbow / Purple / Cyan)
             const htmlEl = document.documentElement;
+            const bodyEl = document.body;
             const themeToggleBtn = document.getElementById('theme-toggle');
-            const savedTheme = localStorage.getItem('0cfw-theme');
+            const accentToggleBtn = document.getElementById('accent-toggle');
+            const accentLabelEl = document.getElementById('accent-label');
 
-            // Default to dark mode unless user explicitly chose 'light'
-            if (savedTheme === 'light') {
-                htmlEl.classList.remove('dark');
-            } else {
+            const accentModes = ['rainbow', 'purple', 'cyan'];
+            const accentLabels = {
+                rainbow: 'Rainbow',
+                purple: 'Purple',
+                cyan: 'Cyan'
+            };
+
+            function applyAccent(accent) {
+                const validAccent = accentModes.includes(accent) ? accent : 'rainbow';
+                htmlEl.setAttribute('data-accent', validAccent);
+                bodyEl.setAttribute('data-accent', validAccent);
+                if (accentLabelEl) {
+                    accentLabelEl.textContent = accentLabels[validAccent];
+                }
+                try {
+                    localStorage.setItem('0cfw-accent', validAccent);
+                } catch (e) {}
+            }
+
+            try {
+                const savedTheme = localStorage.getItem('0cfw-theme');
+                if (savedTheme === 'light') {
+                    htmlEl.classList.remove('dark');
+                } else {
+                    htmlEl.classList.add('dark');
+                }
+
+                const savedAccent = localStorage.getItem('0cfw-accent');
+                applyAccent(savedAccent || 'rainbow');
+            } catch (e) {
                 htmlEl.classList.add('dark');
+                applyAccent('rainbow');
             }
 
             if (themeToggleBtn) {
                 themeToggleBtn.addEventListener('click', () => {
-                    htmlEl.classList.toggle('dark');
-                    const isDark = htmlEl.classList.contains('dark');
-                    localStorage.setItem('0cfw-theme', isDark ? 'dark' : 'light');
+                    const isDark = htmlEl.classList.toggle('dark');
+                    try {
+                        localStorage.setItem('0cfw-theme', isDark ? 'dark' : 'light');
+                    } catch (e) {}
                 });
             }
 
-            // 2. Simulated Console Boot / Exploit Payload Sequence
+            if (accentToggleBtn) {
+                accentToggleBtn.addEventListener('click', () => {
+                    const currentAccent = bodyEl.getAttribute('data-accent') || 'rainbow';
+                    const nextIndex = (accentModes.indexOf(currentAccent) + 1) % accentModes.length;
+                    applyAccent(accentModes[nextIndex]);
+                });
+            }
+
+            // 2. Interactive UART Boot / Payload Sequence
             const terminalLinesEl = document.getElementById('terminal-lines');
             const payloadStatusEl = document.getElementById('payload-status');
             const rerunBtn = document.getElementById('rerun-payload-btn');
 
             const bootLogs = [
-                { text: '[*] Initializing exploit chain...', color: 'text-slate-300', delay: 120 },
-                { text: '[*] Glitching CPU voltage rail (offset: 0x1A4)...', color: 'text-amber-400', delay: 380 },
-                { text: '[+] Dumping NAND... OK (SHA256 verified)', color: 'text-emerald-400', delay: 680 },
-                { text: '[+] Patching kernel & signature checks... OK', color: 'text-emerald-400', delay: 980 },
-                { text: '[+] Mounting SDMC & homebrew environment...', color: 'text-cyan-400', delay: 1260 },
-                { text: '[+] 0cfw / hx environment loaded.', color: 'text-white font-semibold', delay: 1540 }
+                { text: '[*] Initializing exploit chain...', color: 'text-slate-300' },
+                { text: '[*] Glitching CPU voltage rail (offset: 0x1A4)...', color: 'text-amber-400' },
+                { text: '[+] Dumping NAND... OK (SHA256 verified)', color: 'text-emerald-400' },
+                { text: '[+] Patching kernel & signature checks... OK', color: 'text-emerald-400' },
+                { text: '[+] Mounting SDMC & homebrew environment...', color: 'theme-text-bright' },
+                { text: '[+] Étoile (hx) environment loaded.', color: 'text-white font-semibold' }
             ];
+
+            const asciiCatArt = [
+                '    /\\_/\\  (',
+                '   ( ^.^ ) _)',
+                '     \\"/  (',
+                '   ( | | )',
+                '  (__d b__)'
+            ].join('\n');
 
             let bootTimers = [];
 
             function runBootSequence() {
                 if (!terminalLinesEl) return;
-                
-                // Clear previous timers & lines
                 bootTimers.forEach(clearTimeout);
                 bootTimers = [];
                 terminalLinesEl.innerHTML = '';
@@ -233,29 +498,92 @@
                     payloadStatusEl.className = 'text-amber-400 animate-pulse';
                 }
 
-                bootLogs.forEach((step, index) => {
+                bootLogs.forEach((log, index) => {
                     const timer = setTimeout(() => {
                         const line = document.createElement('div');
-                        line.className = `${step.color} flex items-start gap-2`;
-                        
-                        const isLast = index === bootLogs.length - 1;
-                        line.innerHTML = `<span>${step.text}</span>${isLast ? '<span class="inline-block w-2 h-4 bg-cyan-400 animate-blink ml-1"></span>' : ''}`;
-                        
+                        line.className = `${log.color} transition-opacity duration-200`;
+                        line.textContent = log.text;
                         terminalLinesEl.appendChild(line);
 
-                        if (isLast && payloadStatusEl) {
-                            payloadStatusEl.textContent = 'PAYLOAD VERIFIED';
-                            payloadStatusEl.className = 'text-emerald-400';
+                        if (index === bootLogs.length - 1) {
+                            const catTimer = setTimeout(() => {
+                                const catBlock = document.createElement('pre');
+                                catBlock.className = 'pt-2 font-mono text-xs leading-tight theme-text-bright theme-cat-text inline-block select-none overflow-x-auto transition-colors duration-300';
+                                catBlock.textContent = asciiCatArt;
+                                terminalLinesEl.appendChild(catBlock);
+
+                                if (payloadStatusEl) {
+                                    payloadStatusEl.textContent = 'PAYLOAD VERIFIED';
+                                    payloadStatusEl.className = 'theme-text-bright';
+                                }
+                            }, 260);
+                            bootTimers.push(catTimer);
                         }
-                    }, step.delay);
+                    }, index * 260);
                     bootTimers.push(timer);
                 });
             }
 
-            // Trigger on load and on button click
             runBootSequence();
             if (rerunBtn) {
                 rerunBtn.addEventListener('click', runBootSequence);
+            }
+
+            // 3. Copy Discord Username ('hx6i') with Toast Notification ('copied :P')
+            const copyDiscordBtn = document.getElementById('copy-discord-btn');
+            const copyDiscordIcon = document.getElementById('copy-discord-icon');
+            const toastEl = document.getElementById('toast-notification');
+            let toastTimeout = null;
+
+            function showToast() {
+                if (!toastEl) return;
+                clearTimeout(toastTimeout);
+                toastEl.classList.remove('opacity-0', 'translate-y-3');
+                toastEl.classList.add('opacity-100', 'translate-y-0');
+
+                if (copyDiscordIcon) {
+                    copyDiscordIcon.className = 'ph-bold ph-check text-base';
+                }
+
+                toastTimeout = setTimeout(() => {
+                    toastEl.classList.remove('opacity-100', 'translate-y-0');
+                    toastEl.classList.add('opacity-0', 'translate-y-3');
+                    if (copyDiscordIcon) {
+                        copyDiscordIcon.className = 'ph-bold ph-copy text-base opacity-80';
+                    }
+                }, 2600);
+            }
+
+            function copyTextToClipboard(text) {
+                const fallbackCopy = () => {
+                    const tempInput = document.createElement('textarea');
+                    tempInput.value = text;
+                    tempInput.setAttribute('readonly', '');
+                    tempInput.style.position = 'fixed';
+                    tempInput.style.opacity = '0';
+                    document.body.appendChild(tempInput);
+                    tempInput.select();
+                    tempInput.setSelectionRange(0, 99999);
+                    try {
+                        document.execCommand('copy');
+                    } catch (err) {}
+                    document.body.removeChild(tempInput);
+                    showToast();
+                };
+
+                if (navigator.clipboard && navigator.clipboard.writeText) {
+                    navigator.clipboard.writeText(text)
+                        .then(() => showToast())
+                        .catch(() => fallbackCopy());
+                } else {
+                    fallbackCopy();
+                }
+            }
+
+            if (copyDiscordBtn) {
+                copyDiscordBtn.addEventListener('click', () => {
+                    copyTextToClipboard('hx6i');
+                });
             }
         })();
     </script>
