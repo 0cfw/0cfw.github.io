@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en" class="dark scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="0cfw / hx — Console Modder, Hardware Hacker & Custom Firmware Enthusiast.">
+    <title>0cfw / hx — Console Modder &amp; Hardware Hacker</title>
+    
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts: Inter & JetBrains Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Phosphor Icons -->
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+
+    <!-- Tailwind Configuration -->
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                    },
+                    animation: {
+                        'fade-in-up': 'fadeInUp 0.5s ease-out forwards',
+                        'blink': 'blink 1s step-end infinite',
+                    },
+                    keyframes: {
+                        fadeInUp: {
+                            '0%': { opacity: '0', transform: 'translateY(14px)' },
+                            '100%': { opacity: '1', transform: 'translateY(0)' },
+                        },
+                        blink: {
+                            '0%, 100%': { opacity: '1' },
+                            '50%': { opacity: '0' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Subtle CRT / Cyber grid background pattern */
+        .bg-cyber-grid {
+            background-size: 32px 32px;
+            background-image: 
+                linear-gradient(to right, rgba(16, 185, 129, 0.04) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(16, 185, 129, 0.04) 1px, transparent 1px);
+        }
+        .dark .bg-cyber-grid {
+            background-image: 
+                linear-gradient(to right, rgba(6, 182, 212, 0.06) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(6, 182, 212, 0.06) 1px, transparent 1px);
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-900 dark:bg-[#07090e] dark:text-slate-100 bg-cyber-grid transition-colors duration-300 antialiased selection:bg-cyan-500 selection:text-slate-950 flex flex-col min-h-screen">
+
+    <!-- Top Navigation Bar -->
+    <header class="sticky top-0 z-50 backdrop-blur-md bg-white/85 dark:bg-[#07090e]/85 border-b border-slate-200/80 dark:border-slate-800/80 transition-colors duration-300">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+            <!-- Brand Logo -->
+            <a href="#" class="flex items-center gap-3 group focus:outline-none">
+                <div class="w-9 h-9 rounded-xl bg-slate-900 dark:bg-cyan-500/10 border border-slate-700 dark:border-cyan-500/40 flex items-center justify-center text-cyan-400 font-mono font-bold text-sm shadow-sm group-hover:border-cyan-400 group-hover:shadow-cyan-500/20 transition-all">
+                    <i class="ph-bold ph-cpu text-lg"></i>
+                </div>
+                <span class="font-mono font-bold text-base sm:text-lg tracking-tight text-slate-900 dark:text-white">
+                    0cfw <span class="text-cyan-600 dark:text-cyan-400">//</span> hx
+                </span>
+            </a>
+
+            <!-- Navigation Links & Theme Toggle -->
+            <nav class="flex items-center gap-3">
+                <!-- Dark/Light Theme Toggle -->
+                <button 
+                    id="theme-toggle" 
+                    type="button" 
+                    aria-label="Toggle Color Theme"
+                    class="p-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-900/90 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-800 transition-all focus:outline-none focus:ring-2 focus:ring-cyan-500">
+                    <i id="theme-icon-sun" class="ph ph-sun text-lg hidden dark:block text-amber-400"></i>
+                    <i id="theme-icon-moon" class="ph ph-moon text-lg block dark:hidden text-slate-700"></i>
+                </button>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Main Content (Centered Minimal Hero & Interactive Terminal) -->
+    <main class="flex-grow flex items-center">
+
+        <!-- Hero Section -->
+        <section id="about" class="relative w-full overflow-hidden py-12 sm:py-20">
+            <!-- Neon Ambient Glow -->
+            <div class="absolute inset-0 -z-10 pointer-events-none flex justify-center">
+                <div class="w-[42rem] h-[22rem] bg-cyan-500/10 dark:bg-cyan-500/10 blur-3xl rounded-full -translate-y-8"></div>
+                <div class="w-[28rem] h-[18rem] bg-emerald-500/10 dark:bg-emerald-500/10 blur-3xl rounded-full translate-x-24 translate-y-12"></div>
+            </div>
+
+            <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+                    
+                    <!-- Left Column: Identity & Intro -->
+                    <div class="lg:col-span-7 animate-fade-in-up">
+                        <!-- Rooted Status Pill -->
+                        <div class="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-lg bg-emerald-500/10 border border-emerald-500/30 text-emerald-700 dark:text-emerald-400 text-xs font-mono font-semibold tracking-wide mb-6">
+                            <span class="w-2 h-2 rounded-full bg-emerald-500 animate-ping"></span>
+                            <span>[ STATUS: ROOTED // CFW READY ]</span>
+                        </div>
+
+                        <!-- Main Title -->
+                        <h1 class="text-4xl sm:text-6xl font-extrabold tracking-tight text-slate-900 dark:text-white leading-[1.1] mb-4 font-mono">
+                            0cfw <span class="text-transparent bg-clip-text bg-gradient-to-r from-cyan-500 via-emerald-400 to-cyan-400">/</span> hx
+                        </h1>
+
+                        <!-- Subtitle -->
+                        <p class="text-base sm:text-lg font-mono text-cyan-700 dark:text-cyan-400 font-medium mb-5">
+                            Console Modder, Hardware Hacker &amp; Custom Firmware Enthusiast
+                        </p>
+
+                        <!-- Bio Description -->
+                        <p class="text-base sm:text-lg text-slate-600 dark:text-slate-400 leading-relaxed mb-8 max-w-2xl">
+                            Specializing in precision <span class="text-slate-900 dark:text-slate-200 font-medium">micro-soldering</span>, <span class="text-slate-900 dark:text-slate-200 font-medium">NAND dumping</span>, <span class="text-slate-900 dark:text-slate-200 font-medium">hardmods</span>, custom firmware (<span class="text-slate-900 dark:text-slate-200 font-medium">CFW</span>), and <span class="text-slate-900 dark:text-slate-200 font-medium">homebrew preservation</span>. Unlocking the full potential of retro and modern gaming hardware.
+                        </p>
+
+                        <!-- CTA Buttons -->
+                        <div class="flex flex-wrap items-center gap-4">
+                            <a href="https://github.com" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-cyan-600 hover:bg-cyan-500 dark:bg-cyan-500 dark:hover:bg-cyan-400 text-white dark:text-slate-950 font-mono font-bold text-sm shadow-lg shadow-cyan-500/20 transition-all">
+                                <i class="ph-bold ph-wrench text-base"></i>
+                                <span>Explore Mods</span>
+                            </a>
+                            <!-- Replace href with your actual GitHub profile URL -->
+                            <a href="https://github.com" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-white hover:bg-slate-100 dark:bg-slate-900 dark:hover:bg-slate-800 text-slate-800 dark:text-slate-200 font-mono font-medium text-sm border border-slate-200 dark:border-slate-800 shadow-sm transition-all">
+                                <i class="ph-bold ph-github-logo text-lg text-cyan-600 dark:text-cyan-400"></i>
+                                <span>GitHub Profile</span>
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Right Column: Interactive Console Boot / Payload Terminal -->
+                    <div class="lg:col-span-5 animate-fade-in-up">
+                        <div class="rounded-2xl bg-[#0b0f17] border border-slate-800 shadow-2xl shadow-cyan-950/20 overflow-hidden">
+                            <!-- Terminal Title Bar -->
+                            <div class="px-4 py-3 bg-slate-900/90 border-b border-slate-800 flex items-center justify-between">
+                                <div class="flex items-center gap-2">
+                                    <span class="w-3 h-3 rounded-full bg-rose-500/80"></span>
+                                    <span class="w-3 h-3 rounded-full bg-amber-500/80"></span>
+                                    <span class="w-3 h-3 rounded-full bg-emerald-500/80"></span>
+                                    <span class="ml-2 text-xs font-mono text-slate-400">uart0 — payload_loader.bin</span>
+                                </div>
+                                <button 
+                                    id="rerun-payload-btn" 
+                                    type="button"
+                                    title="Re-inject Payload"
+                                    class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-cyan-500/10 hover:bg-cyan-500/20 text-cyan-400 border border-cyan-500/30 text-[11px] font-mono transition-colors">
+                                    <i class="ph-bold ph-play"></i>
+                                    <span>Inject</span>
+                                </button>
+                            </div>
+
+                            <!-- Terminal Output Area -->
+                            <div id="terminal-output" class="p-5 font-mono text-xs sm:text-sm leading-relaxed text-slate-300 min-h-[240px] flex flex-col justify-between">
+                                <div id="terminal-lines" class="space-y-2">
+                                    <!-- Populated dynamically via JS on load and button click -->
+                                </div>
+                                <div class="pt-4 mt-4 border-t border-slate-800/80 flex items-center justify-between text-[11px] text-slate-500">
+                                    <span>BAUD: 115200 8N1</span>
+                                    <span id="payload-status" class="text-emerald-400">PAYLOAD VERIFIED</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Self-Contained Interactive JavaScript -->
+    <script>
+        (function() {
+            // 1. Dark-Mode-First Theme Toggle with LocalStorage persistence
+            const htmlEl = document.documentElement;
+            const themeToggleBtn = document.getElementById('theme-toggle');
+            const savedTheme = localStorage.getItem('0cfw-theme');
+
+            // Default to dark mode unless user explicitly chose 'light'
+            if (savedTheme === 'light') {
+                htmlEl.classList.remove('dark');
+            } else {
+                htmlEl.classList.add('dark');
+            }
+
+            if (themeToggleBtn) {
+                themeToggleBtn.addEventListener('click', () => {
+                    htmlEl.classList.toggle('dark');
+                    const isDark = htmlEl.classList.contains('dark');
+                    localStorage.setItem('0cfw-theme', isDark ? 'dark' : 'light');
+                });
+            }
+
+            // 2. Simulated Console Boot / Exploit Payload Sequence
+            const terminalLinesEl = document.getElementById('terminal-lines');
+            const payloadStatusEl = document.getElementById('payload-status');
+            const rerunBtn = document.getElementById('rerun-payload-btn');
+
+            const bootLogs = [
+                { text: '[*] Initializing exploit chain...', color: 'text-slate-300', delay: 120 },
+                { text: '[*] Glitching CPU voltage rail (offset: 0x1A4)...', color: 'text-amber-400', delay: 380 },
+                { text: '[+] Dumping NAND... OK (SHA256 verified)', color: 'text-emerald-400', delay: 680 },
+                { text: '[+] Patching kernel & signature checks... OK', color: 'text-emerald-400', delay: 980 },
+                { text: '[+] Mounting SDMC & homebrew environment...', color: 'text-cyan-400', delay: 1260 },
+                { text: '[+] 0cfw / hx environment loaded.', color: 'text-white font-semibold', delay: 1540 }
+            ];
+
+            let bootTimers = [];
+
+            function runBootSequence() {
+                if (!terminalLinesEl) return;
+                
+                // Clear previous timers & lines
+                bootTimers.forEach(clearTimeout);
+                bootTimers = [];
+                terminalLinesEl.innerHTML = '';
+
+                if (payloadStatusEl) {
+                    payloadStatusEl.textContent = 'INJECTING...';
+                    payloadStatusEl.className = 'text-amber-400 animate-pulse';
+                }
+
+                bootLogs.forEach((step, index) => {
+                    const timer = setTimeout(() => {
+                        const line = document.createElement('div');
+                        line.className = `${step.color} flex items-start gap-2`;
+                        
+                        const isLast = index === bootLogs.length - 1;
+                        line.innerHTML = `<span>${step.text}</span>${isLast ? '<span class="inline-block w-2 h-4 bg-cyan-400 animate-blink ml-1"></span>' : ''}`;
+                        
+                        terminalLinesEl.appendChild(line);
+
+                        if (isLast && payloadStatusEl) {
+                            payloadStatusEl.textContent = 'PAYLOAD VERIFIED';
+                            payloadStatusEl.className = 'text-emerald-400';
+                        }
+                    }, step.delay);
+                    bootTimers.push(timer);
+                });
+            }
+
+            // Trigger on load and on button click
+            runBootSequence();
+            if (rerunBtn) {
+                rerunBtn.addEventListener('click', runBootSequence);
+            }
+        })();
+    </script>
+</body>
+</html>
