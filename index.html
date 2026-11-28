@@ -135,6 +135,39 @@
             background-size: 260% 260%;
             animation: rainbowFlow 8s ease infinite;
         }
+
+        /* Kernel Panic CRT Glitch & Shake Animations */
+        @keyframes crtGlitchShake {
+            0%, 100% { transform: translate(0, 0) skewX(0deg); }
+            15% { transform: translate(-6px, 2px) skewX(-2deg); }
+            30% { transform: translate(6px, -2px) skewX(2deg); }
+            45% { transform: translate(-4px, -1px) skewX(1deg); }
+            60% { transform: translate(5px, 2px) skewX(-1.5deg); }
+            75% { transform: translate(-3px, 1px) skewX(0.5deg); }
+        }
+
+        @keyframes scanlineScroll {
+            0% { background-position: 0 0; }
+            100% { background-position: 0 100%; }
+        }
+
+        .panic-shake {
+            animation: crtGlitchShake 0.42s cubic-bezier(.36,.07,.19,.97) both;
+        }
+
+        .crt-scanlines {
+            background: linear-gradient(
+                rgba(18, 16, 16, 0) 50%, 
+                rgba(0, 0, 0, 0.42) 50%
+            ), linear-gradient(
+                90deg,
+                rgba(255, 0, 0, 0.05),
+                rgba(0, 255, 0, 0.02),
+                rgba(0, 0, 255, 0.05)
+            );
+            background-size: 100% 3px, 6px 100%;
+            animation: scanlineScroll 10s linear infinite;
+        }
     </style>
 </head>
 <body class="bg-slate-50 text-slate-900 dark:bg-[#07090e] dark:text-slate-100 bg-cyber-grid transition-colors duration-300 antialiased selection:bg-pink-400 selection:text-slate-950 flex flex-col min-h-screen">
@@ -263,37 +296,103 @@
         </div>
     </div>
 
+    <!-- Hidden Easter Egg: Full-Screen Console Kernel Panic Overlay -->
+    <div 
+        id="kernel-panic-overlay" 
+        role="alertdialog" 
+        aria-modal="true" 
+        aria-labelledby="panic-title"
+        class="fixed inset-0 z-[100] hidden bg-[#110306] text-rose-100 font-mono overflow-y-auto select-none">
+        <!-- CRT Scanlines Layer -->
+        <div class="fixed inset-0 pointer-events-none crt-scanlines z-10"></div>
+
+        <!-- Panic Terminal Container -->
+        <div id="panic-box" class="relative z-20 max-w-3xl mx-auto px-4 sm:px-8 py-8 sm:py-12 min-h-screen flex flex-col justify-between">
+            <div class="space-y-5">
+                <!-- Critical Header Banner -->
+                <div class="inline-block px-3 py-1.5 bg-rose-600 text-white font-bold text-xs sm:text-sm tracking-wider uppercase rounded shadow-lg shadow-rose-600/30">
+                    [ ! ] CRITICAL HARDWARE EXCEPTION // CPU0 HALTED
+                </div>
+
+                <h2 id="panic-title" class="text-base sm:text-xl font-bold text-rose-400 leading-snug break-words">
+                    *** KERNEL PANIC - NOT SYNCING: Fatal exception in uart0 payload_loader.bin ***
+                </h2>
+
+                <p class="text-xs sm:text-sm text-rose-200/80 leading-relaxed">
+                    Voltage glitch pulse injected 5 consecutive times into <span class="text-white font-semibold">CPU_CORE_RAIL (0x1A4)</span>. Nanosecond timing threshold exceeded; NAND bus locked to prevent eFuses burn.
+                </p>
+
+                <!-- Register & Exception Dump Box -->
+                <div class="p-4 sm:p-5 rounded-xl bg-black/70 border border-rose-500/40 text-xs sm:text-sm space-y-4 shadow-inner">
+                    <div>
+                        <div class="text-rose-400 font-semibold mb-1.5 border-b border-rose-500/20 pb-1">
+                            --- REGISTER DUMP (ARM64 / HYPERVISOR) ---
+                        </div>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-1.5 text-rose-200/90">
+                            <div><span class="text-rose-400">PC   :</span> 0x00000000DEADBEEF</div>
+                            <div><span class="text-rose-400">LR   :</span> 0x00000000CAFEBABE</div>
+                            <div><span class="text-rose-400">SP   :</span> 0xFFFF800000001A40</div>
+                            <div><span class="text-rose-400">ESR  :</span> 0x96000045 (DABT_EL1)</div>
+                            <div class="sm:col-span-2"><span class="text-rose-400">FAULT:</span> VOLTAGE_GLITCH_OVERFLOW (0x1A4) // CPU0: HALTED</div>
+                        </div>
+                    </div>
+
+                    <div>
+                        <div class="text-rose-400 font-semibold mb-1.5 border-b border-rose-500/20 pb-1">
+                            --- CALL TRACE ---
+                        </div>
+                        <div class="space-y-1 text-rose-200/80 text-[11px] sm:text-xs">
+                            <div>[&lt;ffff80000801a400&gt;] 0cfw_exploit_chain+0x4c/0x120 [payload_loader]</div>
+                            <div>[&lt;ffff80000802b810&gt;] nand_dump_verify+0x88/0x140 [cfw_hal]</div>
+                            <div>[&lt;ffff80000803f104&gt;] etoile_hx_core+0x114/0x200 [kernel]</div>
+                            <div>[&lt;ffff800008001000&gt;] el1_sync_handler+0x64/0xc0</div>
+                        </div>
+                    </div>
+
+                    <!-- Panicking ASCII Cat -->
+                    <div class="pt-1 flex items-center justify-between flex-wrap gap-4">
+                        <pre class="text-xs sm:text-sm leading-tight text-rose-300 font-bold">
+    /\_/\   ( !! )
+   ( =ｘェｘ= ) _/
+    /   \   /
+   (|   |) ~
+                        </pre>
+                        <div class="text-[11px] sm:text-xs text-rose-400/90 max-w-xs">
+                            &gt; meow.sys crashed unexpectedly.<br>
+                            &gt; Too many glitch pulses detected!
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Reboot Action Footer -->
+            <div class="pt-6 mt-6 border-t border-rose-500/30 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+                <button 
+                    id="reboot-system-btn" 
+                    type="button" 
+                    class="inline-flex items-center gap-2.5 px-5 py-3 rounded-xl bg-rose-600 hover:bg-rose-500 text-white font-bold text-xs sm:text-sm tracking-wide shadow-lg shadow-rose-600/30 active:scale-[0.98] transition-all focus:outline-none focus:ring-2 focus:ring-rose-300">
+                    <span>Reboot System [ ↻ ]</span>
+                </button>
+                <span class="text-[11px] text-rose-300/60">
+                    Press <kbd class="px-1.5 py-0.5 rounded bg-rose-950 border border-rose-500/40 text-rose-200">R</kbd> or <kbd class="px-1.5 py-0.5 rounded bg-rose-950 border border-rose-500/40 text-rose-200">ESC</kbd> to cold boot
+                </span>
+            </div>
+        </div>
+    </div>
+
     <!-- Self-Contained Interactive JavaScript -->
     <script>
         (function() {
             // 1. Dark-Mode-First Background Theme Toggle
             const htmlEl = document.documentElement;
             const themeToggleBtn = document.getElementById('theme-toggle');
-
-            try {
-                const savedTheme = localStorage.getItem('0cfw-theme');
-                if (savedTheme === 'light') {
-                    htmlEl.classList.remove('dark');
-                } else {
-                    htmlEl.classList.add('dark');
-                }
-            } catch (e) {
-                htmlEl.classList.add('dark');
-            }
-
-            if (themeToggleBtn) {
-                themeToggleBtn.addEventListener('click', () => {
-                    const isDark = htmlEl.classList.toggle('dark');
-                    try {
-                        localStorage.setItem('0cfw-theme', isDark ? 'dark' : 'light');
-                    } catch (e) {}
-                });
-            }
-
-            // 2. Interactive UART Boot / Payload Sequence with Rainbow ASCII Cat
+            // 2. Interactive UART Boot / Payload Sequence with Rainbow ASCII Cat & Kernel Panic Easter Egg
             const terminalLinesEl = document.getElementById('terminal-lines');
             const payloadStatusEl = document.getElementById('payload-status');
             const rerunBtn = document.getElementById('rerun-payload-btn');
+            const panicOverlay = document.getElementById('kernel-panic-overlay');
+            const panicBox = document.getElementById('panic-box');
+            const rebootBtn = document.getElementById('reboot-system-btn');
 
             const bootLogs = [
                 { text: '[*] Initializing exploit chain...', color: 'text-slate-300' },
@@ -313,6 +412,46 @@
             ].join('\n');
 
             let bootTimers = [];
+            let injectPressCount = 0;
+            let isKernelPanicked = false;
+
+            function triggerKernelPanic() {
+                isKernelPanicked = true;
+                bootTimers.forEach(clearTimeout);
+                bootTimers = [];
+
+                if (panicOverlay) {
+                    panicOverlay.classList.remove('hidden');
+                    if (panicBox) {
+                        panicBox.classList.remove('panic-shake');
+                        void panicBox.offsetWidth; // Force reflow to restart shake animation
+                        panicBox.classList.add('panic-shake');
+                    }
+                }
+            }
+
+            function rebootFromPanic() {
+                if (!isKernelPanicked) return;
+                isKernelPanicked = false;
+                injectPressCount = 0;
+
+                if (panicOverlay) {
+                    // Quick white/crimson reboot flash effect
+                    panicOverlay.style.transition = 'opacity 220ms ease-out, filter 220ms ease-out';
+                    panicOverlay.style.filter = 'brightness(2.2)';
+                    panicOverlay.style.opacity = '0';
+
+                    setTimeout(() => {
+                        panicOverlay.classList.add('hidden');
+                        panicOverlay.style.filter = '';
+                        panicOverlay.style.opacity = '';
+                        panicOverlay.style.transition = '';
+                        runBootSequence();
+                    }, 220);
+                } else {
+                    runBootSequence();
+                }
+            }
 
             function runBootSequence() {
                 if (!terminalLinesEl) return;
@@ -352,9 +491,30 @@
             }
 
             runBootSequence();
+
             if (rerunBtn) {
-                rerunBtn.addEventListener('click', runBootSequence);
+                rerunBtn.addEventListener('click', () => {
+                    if (isKernelPanicked) return;
+                    injectPressCount += 1;
+
+                    if (injectPressCount >= 5) {
+                        triggerKernelPanic();
+                    } else {
+                        runBootSequence();
+                    }
+                });
             }
+
+            if (rebootBtn) {
+                rebootBtn.addEventListener('click', rebootFromPanic);
+            }
+
+            document.addEventListener('keydown', (e) => {
+                if (isKernelPanicked && (e.key === 'Escape' || e.key === 'r' || e.key === 'R')) {
+                    e.preventDefault();
+                    rebootFromPanic();
+                }
+            });
 
             // 3. Copy Discord Username ('hx6i') with Toast Notification ('copied :P')
             const copyDiscordBtn = document.getElementById('copy-discord-btn');
