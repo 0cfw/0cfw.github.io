@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" class="dark scroll-smooth">
+<html lang="en" class="scroll-smooth">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -12,7 +12,7 @@
     <!-- Google Fonts: Inter & JetBrains Mono -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
     <!-- Phosphor Icons -->
     <script src="https://unpkg.com/@phosphor-icons/web"></script>
@@ -20,7 +20,6 @@
     <!-- Tailwind Configuration -->
     <script>
         tailwind.config = {
-            darkMode: 'class',
             theme: {
                 extend: {
                     fontFamily: {
@@ -42,99 +41,60 @@
     </script>
 
     <style>
-        /* Smooth Pastel-Neon Rainbow Flow Animation */
-        @keyframes rainbowFlow {
+        /* Festive Crimson Shimmer Animation */
+        @keyframes crimsonShimmer {
             0% { background-position: 0% 50%; }
             50% { background-position: 100% 50%; }
             100% { background-position: 0% 50%; }
         }
 
         :root {
-            --grid-line: rgba(192, 132, 252, 0.06);
-            --rainbow-grad: linear-gradient(120deg, #f472b6, #fbbf24, #34d399, #22d3ee, #c084fc, #f472b6);
+            --grid-line: rgba(220, 38, 38, 0.055);
+            --crimson-grad: linear-gradient(120deg, #dc2626, #f43f5e, #b91c1c, #e11d48, #dc2626);
         }
 
-        .dark {
-            --grid-line: rgba(192, 132, 252, 0.065);
-        }
-
-        /* Subtle CRT / Cyber grid background pattern */
-        .bg-cyber-grid {
-            background-size: 32px 32px;
+        /* Crisp Snowy White Background with Subtle Red-Tinted Cyber Grid */
+        .bg-christmas-grid {
+            background-color: #fffafb;
             background-image:
+                radial-gradient(circle at 50% 0%, rgba(255, 255, 255, 0.96) 0%, rgba(254, 242, 242, 0.45) 100%),
                 linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
                 linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+            background-size: 100% 100%, 32px 32px, 32px 32px;
         }
 
-        /* Flowing Pastel-Neon Rainbow Text */
-        .rainbow-text {
-            background-image: var(--rainbow-grad);
-            background-size: 260% 260%;
-            animation: rainbowFlow 6s ease infinite;
+        /* Festive Crimson Text Gradient */
+        .crimson-text {
+            background-image: var(--crimson-grad);
+            background-size: 240% 240%;
+            animation: crimsonShimmer 5s ease infinite;
             -webkit-background-clip: text;
             background-clip: text;
             color: transparent;
         }
 
-        /* Rainbow Primary Button */
-        .rainbow-btn-primary {
-            background-image: var(--rainbow-grad);
-            background-size: 260% 260%;
-            animation: rainbowFlow 6s ease infinite;
-            color: #07090e;
-            box-shadow: 0 10px 28px -6px rgba(244, 114, 182, 0.35), 0 4px 16px -4px rgba(34, 211, 238, 0.25);
+        /* Festive Crimson Primary Button */
+        .crimson-btn-primary {
+            background-image: linear-gradient(135deg, #dc2626 0%, #e11d48 50%, #b91c1c 100%);
+            background-size: 200% 200%;
+            animation: crimsonShimmer 5s ease infinite;
+            color: #ffffff;
+            box-shadow:
+                0 12px 26px -6px rgba(220, 38, 38, 0.35),
+                0 4px 12px -2px rgba(225, 29, 72, 0.22),
+                inset 0 1px 0 rgba(255, 255, 255, 0.32);
         }
-        .rainbow-btn-primary:hover {
+        .crimson-btn-primary:hover {
             filter: brightness(1.06);
+            transform: translateY(-1px);
         }
 
-        /* Rainbow Pulsing Dot */
-        .rainbow-dot {
-            background-image: var(--rainbow-grad);
-            background-size: 260% 260%;
-            animation: rainbowFlow 4s ease infinite;
+        /* Warm Ruby Ambient Glow */
+        .christmas-ambient-glow-primary {
+            background: radial-gradient(circle, rgba(220, 38, 38, 0.085) 0%, rgba(244, 63, 94, 0.04) 55%, transparent 75%);
         }
-
-        /* Header Logo Icon Box */
-        .rainbow-logo-box {
-            border-color: rgba(244, 114, 182, 0.45);
-            color: #f472b6;
-            box-shadow: 0 0 14px rgba(192, 132, 252, 0.18), inset 0 0 10px rgba(34, 211, 238, 0.12);
-        }
-        .dark .rainbow-logo-box {
-            background-color: rgba(244, 114, 182, 0.10);
-        }
-        .rainbow-logo-box:hover {
-            border-color: #22d3ee;
-            box-shadow: 0 4px 16px rgba(192, 132, 252, 0.28);
-        }
-
-        /* Rooted Status Badge */
-        .rainbow-badge {
-            background: linear-gradient(120deg, rgba(244, 114, 182, 0.10), rgba(52, 211, 153, 0.10), rgba(192, 132, 252, 0.10));
-            border-color: rgba(192, 132, 252, 0.40);
-            color: #9333ea;
-        }
-        .dark .rainbow-badge {
-            color: #f5d0fe;
-        }
-
-        /* Terminal Inject Button */
-        .rainbow-btn-subtle {
-            background: linear-gradient(120deg, rgba(244, 114, 182, 0.12), rgba(34, 211, 238, 0.12), rgba(192, 132, 252, 0.12));
-            border-color: rgba(192, 132, 252, 0.45);
-            color: #e879f9;
-        }
-        .rainbow-btn-subtle:hover {
-            border-color: #22d3ee;
-            color: #67e8f9;
-        }
-
-        /* Ambient Background Glow */
-        .rainbow-ambient-glow {
-            background-image: linear-gradient(120deg, rgba(244, 114, 182, 0.14), rgba(52, 211, 153, 0.12), rgba(34, 211, 238, 0.14), rgba(192, 132, 252, 0.14));
-            background-size: 260% 260%;
-            animation: rainbowFlow 8s ease infinite;
+        .christmas-ambient-glow-secondary {
+            background: radial-gradient(circle, rgba(244, 63, 94, 0.065) 0%, rgba(220, 38, 38, 0.03) 55%, transparent 75%);
         }
 
         /* Kernel Panic CRT Glitch & Shake Animations */
@@ -171,39 +131,22 @@
         }
     </style>
 </head>
-<body class="bg-slate-50 text-slate-900 dark:bg-[#07090e] dark:text-slate-100 bg-cyber-grid transition-colors duration-300 antialiased selection:bg-pink-400 selection:text-slate-950 flex flex-col min-h-screen">
+<body class="bg-christmas-grid text-slate-900 antialiased selection:bg-red-600 selection:text-white flex flex-col min-h-screen overflow-x-hidden">
 
-    <!-- Top Navigation Bar -->
-    <header class="sticky top-0 z-50 backdrop-blur-md bg-[#07090e]/85 border-b border-slate-800/80 transition-colors duration-300">
-        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
-            <!-- Brand Logo (Text Only) -->
-            <a href="#home" id="nav-home-link" class="flex items-center group focus:outline-none">
-                <span class="font-mono font-bold text-base sm:text-lg tracking-tight text-white">
-                    0cfw <span class="text-slate-600 font-normal">|</span> hx <span class="rainbow-text">✦</span>
-                </span>
-            </a>
+    <!-- Continuous Normal White Falling Snow Canvas Overlay -->
+    <canvas
+        id="snow-canvas"
+        aria-hidden="true"
+        class="fixed inset-0 w-full h-full pointer-events-none z-40">
+    </canvas>
 
-            <!-- Navigation Action (Visible on Rainbow Host Subpage) -->
-            <nav class="flex items-center">
-                <button
-                    id="nav-back-btn"
-                    type="button"
-                    class="hidden items-center gap-2 px-3.5 py-2 rounded-xl bg-slate-900/90 hover:bg-slate-800 text-slate-300 border border-slate-800 font-mono text-xs font-semibold transition-all focus:outline-none focus:ring-2 focus:ring-pink-400">
-                    <i class="ph-bold ph-arrow-left text-sm rainbow-text"></i>
-                    <span>Back</span>
-                </button>
-            </nav>
-        </div>
-    </header>
-
-    <!-- Main Content (Main Landing View + Dedicated Rainbow Host Project View) -->
-    <main class="flex-grow flex items-center">
-        <!-- VIEW 1: Main Landing Page -->
-        <section id="about" class="relative w-full overflow-hidden py-10 sm:py-16">
-            <!-- Ambient Rainbow Glow -->
-            <div class="absolute inset-0 -z-10 pointer-events-none flex justify-center">
-                <div class="w-[42rem] h-[22rem] rainbow-ambient-glow blur-3xl rounded-full -translate-y-8"></div>
-                <div class="w-[28rem] h-[18rem] rainbow-ambient-glow blur-3xl rounded-full translate-x-24 translate-y-12"></div>
+    <!-- Main Content (Centered Hero & Interactive UART Terminal) -->
+    <main class="flex-grow flex items-center justify-center">
+        <section id="about" class="relative w-full overflow-hidden py-12 sm:py-20">
+            <!-- Warm Crimson & Ruby Ambient Glow -->
+            <div class="absolute inset-0 -z-10 pointer-events-none flex items-center justify-center">
+                <div class="w-[46rem] h-[26rem] christmas-ambient-glow-primary blur-3xl rounded-full -translate-y-6"></div>
+                <div class="w-[34rem] h-[22rem] christmas-ambient-glow-secondary blur-3xl rounded-full translate-x-28 translate-y-12"></div>
             </div>
 
             <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -213,191 +156,73 @@
                     <!-- Left Column: Identity & Intro -->
                     <div class="lg:col-span-7 animate-fade-in-up">
                         <!-- Rooted Status Pill -->
-                        <div class="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-lg border text-xs font-mono font-semibold tracking-wide mb-6 rainbow-badge">
-                            <span class="w-2 h-2 rounded-full rainbow-dot animate-ping"></span>
+                        <div class="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-xl bg-red-50/90 border border-red-200/90 shadow-sm shadow-red-900/5 text-xs font-mono font-bold tracking-wide text-red-700 mb-6 backdrop-blur-sm">
+                            <span class="relative flex h-2.5 w-2.5">
+                                <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-red-400 opacity-75"></span>
+                                <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-red-600"></span>
+                            </span>
                             <span>[ STATUS: ROOTED // CFW READY ]</span>
                         </div>
 
                         <!-- Main Title -->
-                        <h1 class="text-4xl sm:text-6xl font-extrabold tracking-tight text-slate-900 dark:text-white leading-[1.1] mb-5 font-mono">
-                            Étoile <span class="rainbow-text">(hx)</span>
+                        <h1 class="text-4xl sm:text-6xl font-extrabold tracking-tight text-slate-900 leading-[1.1] mb-5 font-mono flex flex-wrap items-center gap-x-3">
+                            <span>Étoile</span>
+                            <span class="bg-gradient-to-r from-red-600 via-rose-500 to-red-700 bg-clip-text text-transparent">(hx)</span>
+                            <i class="ph-fill ph-snowflake text-2xl sm:text-3xl text-red-500/85 translate-y-[-2px]" aria-hidden="true"></i>
                         </h1>
 
                         <!-- Bio Description -->
-                        <p class="text-base sm:text-lg text-slate-600 dark:text-slate-400 leading-relaxed mb-8 max-w-2xl">
-                            Specializing in <span class="text-slate-900 dark:text-slate-200 font-medium">NAND dumping</span>, <span class="text-slate-900 dark:text-slate-200 font-medium">hardmods</span>, custom firmware (<span class="text-slate-900 dark:text-slate-200 font-medium">CFW</span>), and <span class="text-slate-900 dark:text-slate-200 font-medium">homebrew preservation</span>, unlocking the full potential of retro and modern gaming hardware.
+                        <p class="text-base sm:text-lg text-slate-600 leading-relaxed mb-8 max-w-2xl">
+                            Specializing in <span class="text-red-950 font-semibold underline decoration-red-400/75 decoration-2 underline-offset-4">NAND dumping</span>, <span class="text-red-950 font-semibold underline decoration-rose-400/75 decoration-2 underline-offset-4">hardmods</span>, custom firmware (<span class="text-red-950 font-semibold underline decoration-red-500/75 decoration-2 underline-offset-4">CFW</span>), and <span class="text-red-950 font-semibold underline decoration-rose-500/75 decoration-2 underline-offset-4">homebrew preservation</span>, unlocking the full potential of retro and modern gaming hardware.
                         </p>
 
-                        <!-- CTA Buttons: Discord & Rainbow Host (Locked on Same Horizontal Line) -->
-                        <div class="flex flex-nowrap items-center gap-3 sm:gap-4">
+                        <!-- Single CTA Button: Discord -->
+                        <div class="flex flex-wrap items-center gap-4">
                             <button
                                 id="copy-discord-btn"
                                 type="button"
-                                class="inline-flex items-center justify-center gap-2 sm:gap-2.5 px-4 sm:px-6 py-3.5 rounded-xl font-mono font-bold text-xs sm:text-sm whitespace-nowrap shrink-0 active:scale-[0.98] transition-all focus:outline-none rainbow-btn-primary">
-                                <i class="ph-bold ph-discord-logo text-base sm:text-lg"></i>
+                                class="inline-flex items-center justify-center gap-2.5 px-6 sm:px-7 py-3.5 rounded-2xl font-mono font-bold text-sm whitespace-nowrap active:scale-[0.98] transition-all focus:outline-none focus:ring-4 focus:ring-red-300/60 crimson-btn-primary">
+                                <i class="ph-bold ph-discord-logo text-lg"></i>
                                 <span>Discord</span>
-                                <i id="copy-discord-icon" class="ph-bold ph-copy text-sm sm:text-base opacity-80"></i>
+                                <i id="copy-discord-icon" class="ph-bold ph-copy text-base opacity-90"></i>
                             </button>
-
-                            <a
-                                id="open-rainbow-host-btn"
-                                href="#rainbow-host"
-                                class="inline-flex items-center justify-center gap-2 sm:gap-2.5 px-4 sm:px-6 py-3.5 rounded-xl font-mono font-bold text-xs sm:text-sm whitespace-nowrap shrink-0 bg-slate-900/90 hover:bg-slate-800 text-slate-100 border border-slate-700/90 hover:border-cyan-400/60 shadow-sm active:scale-[0.98] transition-all focus:outline-none focus:ring-2 focus:ring-pink-400">
-                                <i class="ph-bold ph-rainbow text-base sm:text-lg rainbow-text"></i>
-                                <span>Rainbow Host</span>
-                                <i class="ph-bold ph-arrow-right text-sm sm:text-base opacity-75"></i>
-                            </a>
                         </div>
                     </div>
 
                     <!-- Right Column: Interactive Console Boot / Payload Terminal -->
                     <div class="lg:col-span-5 animate-fade-in-up">
-                        <div class="rounded-2xl bg-[#0b0f17] border border-slate-800 shadow-2xl overflow-hidden">
+                        <div class="rounded-2xl bg-white/95 border border-red-200 shadow-xl shadow-red-950/5 backdrop-blur-md overflow-hidden">
                             <!-- Terminal Title Bar -->
-                            <div class="px-4 py-3 bg-slate-900/90 border-b border-slate-800 flex items-center justify-between">
+                            <div class="px-4 py-3 bg-red-50/80 border-b border-red-100 flex items-center justify-between">
                                 <div class="flex items-center gap-2">
-                                    <span class="w-3 h-3 rounded-full bg-rose-500/80"></span>
-                                    <span class="w-3 h-3 rounded-full bg-amber-500/80"></span>
-                                    <span class="w-3 h-3 rounded-full bg-emerald-500/80"></span>
-                                    <span class="ml-2 text-xs font-mono text-slate-400">uart0 — payload_loader.bin</span>
+                                    <span class="w-3 h-3 rounded-full bg-red-500"></span>
+                                    <span class="w-3 h-3 rounded-full bg-amber-400"></span>
+                                    <span class="w-3 h-3 rounded-full bg-emerald-500"></span>
+                                    <span class="ml-2 text-xs font-mono font-medium text-slate-600">uart0 — etoile.sys // meow.sys</span>
                                 </div>
                                 <button
                                     id="rerun-payload-btn"
                                     type="button"
                                     title="Re-inject Payload (5x triggers Kernel Panic)"
-                                    class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md border text-[11px] font-mono transition-colors rainbow-btn-subtle">
+                                    class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-[11px] font-mono font-bold bg-red-50 hover:bg-red-100 text-red-700 border border-red-200 active:scale-95 transition-all">
                                     <i class="ph-bold ph-play"></i>
                                     <span>Inject</span>
                                 </button>
                             </div>
 
                             <!-- Terminal Output Area -->
-                            <div id="terminal-output" class="p-5 font-mono text-xs sm:text-sm leading-relaxed text-slate-300 min-h-[240px] flex flex-col justify-between">
+                            <div id="terminal-output" class="p-5 font-mono text-xs sm:text-sm leading-relaxed text-slate-700 min-h-[245px] flex flex-col justify-between bg-white/90">
                                 <div id="terminal-lines" class="space-y-2">
                                     <!-- Populated dynamically via JS on load and button click -->
                                 </div>
-                                <div class="pt-4 mt-4 border-t border-slate-800/80 flex items-center justify-between text-[11px] text-slate-500">
+                                <div class="pt-4 mt-4 border-t border-red-100 flex items-center justify-between text-[11px] text-slate-500 font-semibold">
                                     <span>BAUD: 115200 8N1</span>
-                                    <span id="payload-status" class="rainbow-text font-semibold">PAYLOAD VERIFIED</span>
+                                    <span id="payload-status" class="text-red-600 font-extrabold">MEOW.SYS VERIFIED</span>
                                 </div>
                             </div>
                         </div>
                     </div>
 
-                </div>
-            </div>
-        </section>
-
-        <!-- VIEW 2: Dedicated Rainbow Host Project Presentation Page -->
-        <section id="rainbow-host-view" class="hidden relative w-full overflow-hidden py-10 sm:py-16">
-            <!-- Ambient Rainbow Glow -->
-            <div class="absolute inset-0 -z-10 pointer-events-none flex justify-center">
-                <div class="w-[46rem] h-[24rem] rainbow-ambient-glow blur-3xl rounded-full -translate-y-6"></div>
-            </div>
-
-            <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8 animate-fade-in-up">
-                <!-- Top Breadcrumb / Back Action -->
-                <div class="flex flex-wrap items-center justify-between gap-4">
-                    <a
-                        id="back-to-home-btn"
-                        href="#home"
-                        class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-white/85 hover:bg-white dark:bg-slate-900/90 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-800 font-mono text-xs font-semibold transition-all focus:outline-none focus:ring-2 focus:ring-pink-400">
-                        <i class="ph-bold ph-arrow-left text-sm rainbow-text"></i>
-                        <span>Back to 0cfw | hx</span>
-                    </a>
-
-                    <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-lg border text-xs font-mono font-semibold rainbow-badge">
-                        <span class="w-2 h-2 rounded-full rainbow-dot animate-ping"></span>
-                        <span id="release-status-pill">PS4 FW 9.00 // FAST HOST LAUNCH</span>
-                    </div>
-                </div>
-
-                <!-- Project Hero & Countdown Card -->
-                <div class="rounded-2xl bg-white/90 dark:bg-[#0b0f17]/95 border border-slate-200/90 dark:border-slate-800/90 backdrop-blur-md p-6 sm:p-10 shadow-2xl space-y-8">
-                    <div class="space-y-4">
-                        <div class="flex items-center gap-3">
-                            <div class="w-11 h-11 rounded-2xl bg-slate-900 border flex items-center justify-center rainbow-logo-box">
-                                <i class="ph-bold ph-rainbow text-2xl"></i>
-                            </div>
-                            <div>
-                                <p class="text-xs font-mono uppercase tracking-widest text-slate-500 dark:text-slate-400">
-                                    Project Showcase · PlayStation 4
-                                </p>
-                                <h1 class="text-3xl sm:text-5xl font-mono font-extrabold tracking-tight text-slate-900 dark:text-white">
-                                    <span class="rainbow-text">Rainbow Host</span>
-                                </h1>
-                            </div>
-                        </div>
-
-                        <p id="release-subtext" class="text-sm sm:text-base text-slate-600 dark:text-slate-300 leading-relaxed max-w-3xl">
-                            A streamlined, ultra-fast <span class="text-slate-900 dark:text-white font-semibold">PS4 9.00 Fast Host</span> engineered for rapid WebKit execution, instant ApplicationCache offline storage, and zero-bloat payload delivery.
-                        </p>
-                    </div>
-
-                    <!-- Live Countdown Box (Target: 30/11/2026 at 16:00 Europe/London) -->
-                    <div class="rounded-2xl bg-slate-100/80 dark:bg-slate-950/80 border border-slate-200/90 dark:border-slate-800 p-5 sm:p-7 space-y-5">
-                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-200/80 dark:border-slate-800/80 pb-4">
-                            <div class="flex items-center gap-2 font-mono text-xs sm:text-sm font-semibold text-slate-800 dark:text-slate-200">
-                                <i class="ph-bold ph-timer text-base rainbow-text"></i>
-                                <span>OFFICIAL RELEASE COUNTDOWN</span>
-                            </div>
-                            <span class="font-mono text-xs text-slate-500 dark:text-slate-400">
-                                30/11/2026 · 16:00 Europe/London (GMT)
-                            </span>
-                        </div>
-
-                        <div class="grid grid-cols-4 gap-2.5 sm:gap-4 font-mono text-center">
-                            <div class="px-2.5 py-3.5 sm:px-5 sm:py-5 rounded-xl bg-white dark:bg-[#0b0f17] border border-slate-200 dark:border-slate-800 shadow-sm">
-                                <div id="cd-days" class="text-2xl sm:text-4xl font-extrabold rainbow-text tabular-nums">01</div>
-                                <div class="text-[10px] sm:text-xs uppercase tracking-wider text-slate-500 dark:text-slate-400 mt-1">Days</div>
-                            </div>
-                            <div class="px-2.5 py-3.5 sm:px-5 sm:py-5 rounded-xl bg-white dark:bg-[#0b0f17] border border-slate-200 dark:border-slate-800 shadow-sm">
-                                <div id="cd-hours" class="text-2xl sm:text-4xl font-extrabold text-slate-900 dark:text-white tabular-nums">00</div>
-                                <div class="text-[10px] sm:text-xs uppercase tracking-wider text-slate-500 dark:text-slate-400 mt-1">Hours</div>
-                            </div>
-                            <div class="px-2.5 py-3.5 sm:px-5 sm:py-5 rounded-xl bg-white dark:bg-[#0b0f17] border border-slate-200 dark:border-slate-800 shadow-sm">
-                                <div id="cd-minutes" class="text-2xl sm:text-4xl font-extrabold text-slate-900 dark:text-white tabular-nums">00</div>
-                                <div class="text-[10px] sm:text-xs uppercase tracking-wider text-slate-500 dark:text-slate-400 mt-1">Minutes</div>
-                            </div>
-                            <div class="px-2.5 py-3.5 sm:px-5 sm:py-5 rounded-xl bg-white dark:bg-[#0b0f17] border border-slate-200 dark:border-slate-800 shadow-sm">
-                                <div id="cd-seconds" class="text-2xl sm:text-4xl font-extrabold text-slate-900 dark:text-white tabular-nums">00</div>
-                                <div class="text-[10px] sm:text-xs uppercase tracking-wider text-slate-500 dark:text-slate-400 mt-1">Seconds</div>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- Project Highlights Grid -->
-                    <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
-                        <div class="p-4 sm:p-5 rounded-xl bg-slate-50/90 dark:bg-slate-900/60 border border-slate-200/80 dark:border-slate-800 space-y-2">
-                            <div class="inline-flex items-center gap-2 font-mono text-xs font-bold text-slate-900 dark:text-white">
-                                <i class="ph-bold ph-lightning text-base text-amber-400"></i>
-                                <span>FAST 9.00 EXPLOIT</span>
-                            </div>
-                            <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
-                                Optimized WebKit &amp; pOOBs4 trigger flow tuned specifically for PS4 firmware 9.00 stability and minimal heap overhead.
-                            </p>
-                        </div>
-
-                        <div class="p-4 sm:p-5 rounded-xl bg-slate-50/90 dark:bg-slate-900/60 border border-slate-200/80 dark:border-slate-800 space-y-2">
-                            <div class="inline-flex items-center gap-2 font-mono text-xs font-bold text-slate-900 dark:text-white">
-                                <i class="ph-bold ph-hard-drives text-base text-emerald-400"></i>
-                                <span>100% OFFLINE CACHE</span>
-                            </div>
-                            <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
-                                Automatic single-pass browser caching so you can disconnect from the network and launch payloads completely offline.
-                            </p>
-                        </div>
-
-                        <div class="p-4 sm:p-5 rounded-xl bg-slate-50/90 dark:bg-slate-900/60 border border-slate-200/80 dark:border-slate-800 space-y-2">
-                            <div class="inline-flex items-center gap-2 font-mono text-xs font-bold text-slate-900 dark:text-white">
-                                <i class="ph-bold ph-terminal-window text-base text-cyan-400"></i>
-                                <span>GOLDHEN &amp; PAYLOADS</span>
-                            </div>
-                            <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
-                                Clean pastel-neon interface with quick GoldHEN autoloading, BinLoader support, and essential system utilities.
-                            </p>
-                        </div>
-                    </div>
                 </div>
             </div>
         </section>
@@ -409,8 +234,8 @@
         role="status"
         aria-live="polite"
         class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 translate-y-3 transition-all duration-300">
-        <div class="flex items-center gap-2.5 px-4 py-3 rounded-xl bg-slate-900/95 dark:bg-[#0b0f17]/95 text-slate-100 border border-slate-700/80 shadow-xl backdrop-blur-md font-mono text-xs sm:text-sm whitespace-nowrap">
-            <i class="ph-bold ph-check-circle rainbow-text text-base"></i>
+        <div class="flex items-center gap-2.5 px-4 py-3 rounded-2xl bg-white/95 text-slate-900 border border-red-200 shadow-xl shadow-red-950/10 backdrop-blur-md font-mono text-xs sm:text-sm font-bold whitespace-nowrap">
+            <i class="ph-bold ph-check-circle text-red-600 text-base"></i>
             <span id="toast-message">copied :P</span>
         </div>
     </div>
@@ -502,121 +327,146 @@
     <!-- Self-Contained Interactive JavaScript -->
     <script>
         (function() {
-            // 1. Page View Router (Main Portfolio <-> Rainbow Host Project Page)
-            const homeSection = document.getElementById('about');
-            const rainbowHostSection = document.getElementById('rainbow-host-view');
-            const openRainbowHostBtn = document.getElementById('open-rainbow-host-btn');
-            const backToHomeBtn = document.getElementById('back-to-home-btn');
-            const navHomeLink = document.getElementById('nav-home-link');
-            const navBackBtn = document.getElementById('nav-back-btn');
+            // 1. Continuous Normal White Falling Snow Canvas (Visible & Crisp on Snowy White Background)
+            const snowCanvas = document.getElementById('snow-canvas');
 
-            function showRainbowHostPage(updateHash = true) {
-                if (homeSection) homeSection.classList.add('hidden');
-                if (rainbowHostSection) rainbowHostSection.classList.remove('hidden');
-                if (navBackBtn) {
-                    navBackBtn.classList.remove('hidden');
-                    navBackBtn.classList.add('inline-flex');
-                }
-                document.title = 'Rainbow Host — PS4 9.00 Fast Host | Étoile (hx)';
-                window.scrollTo({ top: 0, behavior: 'smooth' });
-                if (updateHash && window.location.hash !== '#rainbow-host') {
-                    history.pushState({ view: 'rainbow-host' }, '', '#rainbow-host');
-                }
-            }
+            if (snowCanvas && snowCanvas.getContext) {
+                const ctx = snowCanvas.getContext('2d');
+                let width = 0;
+                let height = 0;
+                let dpr = 1;
+                let snowflakes = [];
+                let lastTime = 0;
 
-            function showHomePage(updateHash = true) {
-                if (rainbowHostSection) rainbowHostSection.classList.add('hidden');
-                if (homeSection) homeSection.classList.remove('hidden');
-                if (navBackBtn) {
-                    navBackBtn.classList.add('hidden');
-                    navBackBtn.classList.remove('inline-flex');
-                }
-                document.title = 'Étoile (hx) — Console Modder & Hardware Hacker';
-                window.scrollTo({ top: 0, behavior: 'smooth' });
-                if (updateHash && window.location.hash === '#rainbow-host') {
-                    history.pushState({ view: 'home' }, '', '#home');
-                }
-            }
+                function resizeSnowCanvas() {
+                    dpr = Math.min(window.devicePixelRatio || 1, 2);
+                    width = window.innerWidth;
+                    height = window.innerHeight;
+                    snowCanvas.width = Math.floor(width * dpr);
+                    snowCanvas.height = Math.floor(height * dpr);
+                    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
-            if (openRainbowHostBtn) {
-                openRainbowHostBtn.addEventListener('click', (e) => {
-                    e.preventDefault();
-                    showRainbowHostPage(true);
-                });
-            }
-
-            if (backToHomeBtn) {
-                backToHomeBtn.addEventListener('click', (e) => {
-                    e.preventDefault();
-                    showHomePage(true);
-                });
-            }
-
-            if (navHomeLink) {
-                navHomeLink.addEventListener('click', (e) => {
-                    e.preventDefault();
-                    showHomePage(true);
-                });
-            }
-
-            if (navBackBtn) {
-                navBackBtn.addEventListener('click', () => {
-                    showHomePage(true);
-                });
-            }
-
-            window.addEventListener('hashchange', () => {
-                if (window.location.hash === '#rainbow-host') {
-                    showRainbowHostPage(false);
-                } else {
-                    showHomePage(false);
-                }
-            });
-
-            if (window.location.hash === '#rainbow-host') {
-                showRainbowHostPage(false);
-            }
-
-            // 3. Rainbow Host Countdown Ending at 30/11/2026 16:00 Europe/London (GMT = UTC+0)
-            const RELEASE_TARGET_MS = Date.UTC(2026, 10, 30, 16, 0, 0);
-            const daysEl = document.getElementById('cd-days');
-            const hoursEl = document.getElementById('cd-hours');
-            const minutesEl = document.getElementById('cd-minutes');
-            const secondsEl = document.getElementById('cd-seconds');
-            const statusPillEl = document.getElementById('release-status-pill');
-            const subtextEl = document.getElementById('release-subtext');
-
-            function padTwo(value) {
-                return String(Math.max(0, value)).padStart(2, '0');
-            }
-
-            function updateReleaseCounter() {
-                const remainingMs = Math.max(0, RELEASE_TARGET_MS - Date.now());
-                const totalSeconds = Math.floor(remainingMs / 1000);
-                const days = Math.floor(totalSeconds / 86400);
-                const hrs = Math.floor((totalSeconds % 86400) / 3600);
-                const mins = Math.floor((totalSeconds % 3600) / 60);
-                const secs = totalSeconds % 60;
-
-                if (daysEl) daysEl.textContent = padTwo(days);
-                if (hoursEl) hoursEl.textContent = padTwo(hrs);
-                if (minutesEl) minutesEl.textContent = padTwo(mins);
-                if (secondsEl) secondsEl.textContent = padTwo(secs);
-
-                if (remainingMs <= 0) {
-                    if (statusPillEl) {
-                        statusPillEl.textContent = 'RELEASE LIVE // RAINBOW HOST PS4 9.00';
+                    const targetCount = Math.min(115, Math.max(48, Math.floor((width * height) / 13500)));
+                    while (snowflakes.length < targetCount) {
+                        snowflakes.push(createSnowflake(true));
                     }
-                    if (subtextEl) {
-                        subtextEl.innerHTML = '<span class="text-slate-900 dark:text-white font-semibold">Rainbow Host for PS4 9.00 is now live!</span> Rapid WebKit execution, instant offline cache, and zero-bloat payload delivery ready.';
+                    if (snowflakes.length > targetCount) {
+                        snowflakes.length = targetCount;
                     }
                 }
+
+                function createSnowflake(randomY = false) {
+                    const depth = Math.random(); // 0 = distant small flake, 1 = foreground flake
+                    const radius = 1.8 + depth * 3.2;
+                    return {
+                        x: Math.random() * (width || window.innerWidth),
+                        y: randomY ? Math.random() * (height || window.innerHeight) : -14 - Math.random() * 20,
+                        radius: radius,
+                        speedY: 18 + depth * 38,
+                        driftAmp: 10 + Math.random() * 20,
+                        driftFreq: 0.38 + Math.random() * 0.85,
+                        phase: Math.random() * Math.PI * 2,
+                        opacity: 0.65 + depth * 0.32,
+                        isCrystal: radius > 3.1 && Math.random() > 0.35,
+                        rotation: Math.random() * Math.PI * 2,
+                        rotSpeed: (Math.random() - 0.5) * 0.85
+                    };
+                }
+
+                function drawCrystalSnowflake(flake) {
+                    ctx.save();
+                    ctx.translate(flake.x, flake.y);
+                    ctx.rotate(flake.rotation);
+
+                    // Subtle cool-ice shadow so pure white crystal stands out cleanly on white page
+                    ctx.shadowColor = 'rgba(148, 163, 184, 0.42)';
+                    ctx.shadowBlur = 4;
+                    ctx.shadowOffsetY = 1;
+
+                    ctx.strokeStyle = `rgba(255, 255, 255, ${flake.opacity.toFixed(2)})`;
+                    ctx.lineWidth = 1.4;
+                    ctx.lineCap = 'round';
+
+                    const r = flake.radius * 1.65;
+                    ctx.beginPath();
+                    for (let i = 0; i < 3; i++) {
+                        const angle = (i * Math.PI) / 3;
+                        const cos = Math.cos(angle) * r;
+                        const sin = Math.sin(angle) * r;
+                        ctx.moveTo(-cos, -sin);
+                        ctx.lineTo(cos, sin);
+                    }
+                    ctx.stroke();
+
+                    // Delicate ice-blue/slate hairline rim for crisp definition
+                    ctx.shadowBlur = 0;
+                    ctx.strokeStyle = `rgba(203, 213, 225, ${(flake.opacity * 0.55).toFixed(2)})`;
+                    ctx.lineWidth = 0.6;
+                    ctx.stroke();
+
+                    // Pure white center core
+                    ctx.beginPath();
+                    ctx.arc(0, 0, flake.radius * 0.36, 0, Math.PI * 2);
+                    ctx.fillStyle = 'rgba(255, 255, 255, 0.98)';
+                    ctx.fill();
+
+                    ctx.restore();
+                }
+
+                function renderSnow(timestamp) {
+                    if (!lastTime) lastTime = timestamp;
+                    const dt = Math.min((timestamp - lastTime) / 1000, 0.05);
+                    lastTime = timestamp;
+
+                    ctx.clearRect(0, 0, width, height);
+
+                    const timeSec = timestamp * 0.001;
+                    const globalWind = Math.sin(timeSec * 0.24) * 11;
+
+                    for (let i = 0; i < snowflakes.length; i++) {
+                        const f = snowflakes[i];
+                        f.y += f.speedY * dt;
+                        f.x += (Math.sin(timeSec * f.driftFreq + f.phase) * f.driftAmp + globalWind) * dt;
+                        f.rotation += f.rotSpeed * dt;
+
+                        if (f.y > height + 16) {
+                            snowflakes[i] = createSnowflake(false);
+                            continue;
+                        }
+                        if (f.x > width + 18) f.x = -18;
+                        if (f.x < -18) f.x = width + 18;
+
+                        if (f.isCrystal) {
+                            drawCrystalSnowflake(f);
+                        } else {
+                            ctx.save();
+                            // Soft frosty shadow + cool hairline stroke for visibility on white
+                            ctx.shadowColor = 'rgba(148, 163, 184, 0.45)';
+                            ctx.shadowBlur = 4;
+                            ctx.shadowOffsetY = 1;
+
+                            ctx.beginPath();
+                            ctx.arc(f.x, f.y, f.radius, 0, Math.PI * 2);
+                            ctx.fillStyle = `rgba(255, 255, 255, ${f.opacity.toFixed(2)})`;
+                            ctx.fill();
+
+                            ctx.shadowBlur = 0;
+                            ctx.lineWidth = 0.65;
+                            ctx.strokeStyle = `rgba(203, 213, 225, ${(f.opacity * 0.62).toFixed(2)})`;
+                            ctx.stroke();
+                            ctx.restore();
+                        }
+                    }
+
+                    requestAnimationFrame(renderSnow);
+                }
+
+                window.addEventListener('resize', resizeSnowCanvas);
+                resizeSnowCanvas();
+                requestAnimationFrame(renderSnow);
             }
 
-            updateReleaseCounter();
-            setInterval(updateReleaseCounter, 1000);
-
-            // 4. Interactive UART Boot / Payload Sequence with Rainbow ASCII Cat & 5-Click Kernel Panic
+            // 2. Interactive UART Boot / Payload Sequence with Festive Red ASCII Cat & 5-Click Kernel Panic
             const terminalLinesEl = document.getElementById('terminal-lines');
             const payloadStatusEl = document.getElementById('payload-status');
             const rerunBtn = document.getElementById('rerun-payload-btn');
@@ -625,12 +475,12 @@
             const rebootBtn = document.getElementById('reboot-system-btn');
 
             const bootLogs = [
-                { text: '[*] Initializing exploit chain...', color: 'text-slate-300' },
-                { text: '[*] Glitching CPU voltage rail (offset: 0x1A4)...', color: 'text-amber-400' },
-                { text: '[+] Dumping NAND... OK (SHA256 verified)', color: 'text-emerald-400' },
-                { text: '[+] Patching kernel & signature checks... OK', color: 'text-emerald-400' },
-                { text: '[+] Mounting SDMC & homebrew environment...', color: 'rainbow-text font-medium' },
-                { text: '[+] Étoile (hx) environment loaded.', color: 'text-white font-semibold' }
+                { text: '[*] Loading etoile.sys & meow.sys into ring-0...', color: 'text-slate-700' },
+                { text: '[*] Glitching CPU voltage rail (offset: 0x1A4 // purr_clk)...', color: 'text-amber-600 font-medium' },
+                { text: '[+] Dumping NAND... OK (0 bad blocks, 9 lives intact)', color: 'text-emerald-600 font-medium' },
+                { text: '[+] Patching hypervisor & Santa\'s naughty-list checks... OK', color: 'text-emerald-600 font-medium' },
+                { text: '[+] Mounting /dev/meow0 & winter CFW environment...', color: 'text-red-600 font-semibold' },
+                { text: '[+] etoile.sys + meow.sys ready. Stay cozy :3', color: 'text-slate-900 font-bold' }
             ];
 
             const asciiCatArt = [
@@ -689,8 +539,8 @@
                 terminalLinesEl.innerHTML = '';
 
                 if (payloadStatusEl) {
-                    payloadStatusEl.textContent = 'INJECTING...';
-                    payloadStatusEl.className = 'text-amber-400 animate-pulse';
+                    payloadStatusEl.textContent = 'LOADING ETOILE.SYS...';
+                    payloadStatusEl.className = 'text-amber-600 font-extrabold animate-pulse';
                 }
 
                 bootLogs.forEach((log, index) => {
@@ -703,13 +553,13 @@
                         if (index === bootLogs.length - 1) {
                             const catTimer = setTimeout(() => {
                                 const catBlock = document.createElement('pre');
-                                catBlock.className = 'pt-2 font-mono text-xs leading-tight rainbow-text font-semibold inline-block select-none overflow-x-auto';
+                                catBlock.className = 'pt-2 font-mono text-xs leading-tight text-red-600 font-extrabold inline-block select-none overflow-x-auto';
                                 catBlock.textContent = asciiCatArt;
                                 terminalLinesEl.appendChild(catBlock);
 
                                 if (payloadStatusEl) {
-                                    payloadStatusEl.textContent = 'PAYLOAD VERIFIED';
-                                    payloadStatusEl.className = 'rainbow-text font-semibold';
+                                    payloadStatusEl.textContent = 'MEOW.SYS VERIFIED';
+                                    payloadStatusEl.className = 'text-red-600 font-extrabold';
                                 }
                             }, 260);
                             bootTimers.push(catTimer);
@@ -745,7 +595,7 @@
                 }
             });
 
-            // 4. Copy Discord Username ('hx6i') with Toast Notification ('copied :P')
+            // 3. Copy Discord Username ('hx6i') with Toast Notification ('copied :P')
             const copyDiscordBtn = document.getElementById('copy-discord-btn');
             const copyDiscordIcon = document.getElementById('copy-discord-icon');
             const toastEl = document.getElementById('toast-notification');
@@ -765,7 +615,7 @@
                     toastEl.classList.remove('opacity-100', 'translate-y-0');
                     toastEl.classList.add('opacity-0', 'translate-y-3');
                     if (copyDiscordIcon) {
-                        copyDiscordIcon.className = 'ph-bold ph-copy text-base opacity-80';
+                        copyDiscordIcon.className = 'ph-bold ph-copy text-base opacity-90';
                     }
                 }, 2600);
             }
