@@ -199,18 +199,18 @@
         </div>
     </header>
 
-    <!-- Main Content (Centered Minimal Hero & Interactive Terminal) -->
+    <!-- Main Content (Centered Minimal Hero, Interactive Terminal & Rainbow Host Counter) -->
     <main class="flex-grow flex items-center">
 
         <!-- Hero Section -->
-        <section id="about" class="relative w-full overflow-hidden py-12 sm:py-20">
+        <section id="about" class="relative w-full overflow-hidden py-12 sm:py-16">
             <!-- Ambient Rainbow Glow -->
             <div class="absolute inset-0 -z-10 pointer-events-none flex justify-center">
                 <div class="w-[42rem] h-[22rem] rainbow-ambient-glow blur-3xl rounded-full -translate-y-8"></div>
                 <div class="w-[28rem] h-[18rem] rainbow-ambient-glow blur-3xl rounded-full translate-x-24 translate-y-12"></div>
             </div>
 
-            <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
                 <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
                     
                     <!-- Left Column: Identity & Intro -->
@@ -278,6 +278,44 @@
                         </div>
                     </div>
 
+                </div>
+
+                <!-- Project Release Counter: Rainbow Host (PS4 9.00 Fast Host) -->
+                <div id="rainbow-host-release" class="animate-fade-in-up rounded-2xl bg-white/85 dark:bg-[#0b0f17]/90 border border-slate-200/90 dark:border-slate-800/90 backdrop-blur-md p-5 sm:p-7 shadow-xl">
+                    <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-6">
+                        <!-- Project Details -->
+                        <div class="space-y-2 max-w-xl">
+                            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-lg border text-[11px] font-mono font-semibold rainbow-badge">
+                                <span class="w-2 h-2 rounded-full rainbow-dot animate-pulse"></span>
+                                <span id="release-status-pill">UPCOMING DROP // 24H WINDOW</span>
+                            </div>
+                            <h2 class="text-xl sm:text-2xl font-mono font-extrabold tracking-tight text-slate-900 dark:text-white">
+                                <span class="rainbow-text">Rainbow Host</span>
+                                <span class="text-slate-400 dark:text-slate-500 font-normal text-base sm:text-lg"> — PS4 9.00 Fast Host</span>
+                            </h2>
+                            <p id="release-subtext" class="text-xs sm:text-sm font-mono text-slate-600 dark:text-slate-400">
+                                Target firmware: <span class="text-slate-900 dark:text-slate-200 font-semibold">PS4 FW 9.00</span> · Fast cache &amp; exploit host build releasing in 24 hours.
+                            </p>
+                        </div>
+
+                        <!-- Countdown Digits -->
+                        <div class="flex flex-col sm:flex-row sm:items-center gap-4">
+                            <div class="grid grid-cols-3 gap-2.5 sm:gap-3 font-mono text-center">
+                                <div class="px-3.5 py-2.5 sm:px-4 sm:py-3 rounded-xl bg-slate-100/90 dark:bg-slate-900/90 border border-slate-200 dark:border-slate-800 min-w-[74px] sm:min-w-[84px]">
+                                    <div id="cd-hours" class="text-2xl sm:text-3xl font-extrabold rainbow-text tabular-nums">24</div>
+                                    <div class="text-[10px] uppercase tracking-wider text-slate-500 dark:text-slate-400 mt-0.5">Hours</div>
+                                </div>
+                                <div class="px-3.5 py-2.5 sm:px-4 sm:py-3 rounded-xl bg-slate-100/90 dark:bg-slate-900/90 border border-slate-200 dark:border-slate-800 min-w-[74px] sm:min-w-[84px]">
+                                    <div id="cd-minutes" class="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white tabular-nums">00</div>
+                                    <div class="text-[10px] uppercase tracking-wider text-slate-500 dark:text-slate-400 mt-0.5">Minutes</div>
+                                </div>
+                                <div class="px-3.5 py-2.5 sm:px-4 sm:py-3 rounded-xl bg-slate-100/90 dark:bg-slate-900/90 border border-slate-200 dark:border-slate-800 min-w-[74px] sm:min-w-[84px]">
+                                    <div id="cd-seconds" class="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white tabular-nums">00</div>
+                                    <div class="text-[10px] uppercase tracking-wider text-slate-500 dark:text-slate-400 mt-0.5">Seconds</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
                 </div>
             </div>
         </section>
@@ -386,7 +424,60 @@
             // 1. Dark-Mode-First Background Theme Toggle
             const htmlEl = document.documentElement;
             const themeToggleBtn = document.getElementById('theme-toggle');
-            // 2. Interactive UART Boot / Payload Sequence with Rainbow ASCII Cat & Kernel Panic Easter Egg
+
+            if (themeToggleBtn) {
+                themeToggleBtn.addEventListener('click', () => {
+                    htmlEl.classList.toggle('dark');
+                });
+            }
+
+            // 2. Rainbow Host (PS4 9.00 Fast Host) 24-Hour Release Countdown
+            const RELEASE_DURATION_MS = 24 * 60 * 60 * 1000;
+            const STORAGE_KEY = 'rainbow_host_ps4_900_release_target';
+            const hoursEl = document.getElementById('cd-hours');
+            const minutesEl = document.getElementById('cd-minutes');
+            const secondsEl = document.getElementById('cd-seconds');
+            const statusPillEl = document.getElementById('release-status-pill');
+            const subtextEl = document.getElementById('release-subtext');
+
+            let releaseTarget = Date.now() + RELEASE_DURATION_MS;
+            try {
+                const savedTarget = localStorage.getItem(STORAGE_KEY);
+                const parsed = savedTarget ? Number(savedTarget) : NaN;
+                if (Number.isFinite(parsed) && parsed > Date.now() - 86400000) {
+                    releaseTarget = parsed;
+                } else {
+                    localStorage.setItem(STORAGE_KEY, String(releaseTarget));
+                }
+            } catch (err) {}
+
+            function padTwo(num) {
+                return String(Math.max(0, num)).padStart(2, '0');
+            }
+
+            function updateReleaseCounter() {
+                const remainingMs = Math.max(0, releaseTarget - Date.now());
+                const totalSeconds = Math.floor(remainingMs / 1000);
+                const hours = Math.floor(totalSeconds / 3600);
+                const minutes = Math.floor((totalSeconds % 3600) / 60);
+                const seconds = totalSeconds % 60;
+
+                if (hoursEl) hoursEl.textContent = padTwo(hours);
+                if (minutesEl) minutesEl.textContent = padTwo(minutes);
+                if (secondsEl) secondsEl.textContent = padTwo(seconds);
+
+                if (remainingMs <= 0) {
+                    if (statusPillEl) statusPillEl.textContent = 'RELEASE LIVE // PS4 9.00 FAST HOST';
+                    if (subtextEl) {
+                        subtextEl.innerHTML = 'Target firmware: <span class="text-slate-900 dark:text-slate-200 font-semibold">PS4 FW 9.00</span> · Rainbow Host is now live.';
+                    }
+                }
+            }
+
+            updateReleaseCounter();
+            setInterval(updateReleaseCounter, 1000);
+
+            // 3. Interactive UART Boot / Payload Sequence with Rainbow ASCII Cat & Kernel Panic Easter Egg
             const terminalLinesEl = document.getElementById('terminal-lines');
             const payloadStatusEl = document.getElementById('payload-status');
             const rerunBtn = document.getElementById('rerun-payload-btn');
@@ -516,7 +607,7 @@
                 }
             });
 
-            // 3. Copy Discord Username ('hx6i') with Toast Notification ('copied :P')
+            // 4. Copy Discord Username ('hx6i') with Toast Notification ('copied :P')
             const copyDiscordBtn = document.getElementById('copy-discord-btn');
             const copyDiscordIcon = document.getElementById('copy-discord-icon');
             const toastEl = document.getElementById('toast-notification');
