@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Étoile (hx) — Console Modder, Hardware Hacker & Custom Firmware Enthusiast.">
+    <meta name="description" content="Étoile (hx) — Console Modder, Hardware Hacker, Custom Firmware Enthusiast & Gaming Vibecoding Projects.">
     <title>Étoile (hx) — Console Modder &amp; Hardware Hacker</title>
 
     <!-- Tailwind CSS CDN -->
@@ -166,19 +166,34 @@
 
                         <!-- Bio Description -->
                         <p class="text-base sm:text-lg text-slate-600 leading-relaxed mb-8 max-w-2xl">
-                            Specializing in <span class="text-red-950 font-semibold underline decoration-red-400/75 decoration-2 underline-offset-4">NAND dumping</span>, <span class="text-red-950 font-semibold underline decoration-rose-400/75 decoration-2 underline-offset-4">hardmods</span>, custom firmware (<span class="text-red-950 font-semibold underline decoration-red-500/75 decoration-2 underline-offset-4">CFW</span>), and <span class="text-red-950 font-semibold underline decoration-rose-500/75 decoration-2 underline-offset-4">homebrew preservation</span>, unlocking the full potential of retro and modern gaming hardware.
+                            Specializing in <span class="text-red-950 font-semibold underline decoration-red-400/75 decoration-2 underline-offset-4">NAND dumping</span>, <span class="text-red-950 font-semibold underline decoration-rose-400/75 decoration-2 underline-offset-4">hardmods</span>, custom firmware (<span class="text-red-950 font-semibold underline decoration-red-500/75 decoration-2 underline-offset-4">CFW</span>), and <span class="text-red-950 font-semibold underline decoration-rose-500/75 decoration-2 underline-offset-4">homebrew preservation</span>, unlocking the full potential of retro and modern gaming hardware. I also build <span class="text-red-950 font-semibold underline decoration-red-500/75 decoration-2 underline-offset-4">vibecoding projects</span> oriented to gaming.
                         </p>
 
-                        <!-- Single CTA Button: Discord -->
-                        <div class="flex flex-wrap items-center gap-4">
-                            <button
-                                id="copy-discord-btn"
-                                type="button"
-                                class="inline-flex items-center justify-center gap-2.5 px-6 sm:px-7 py-3.5 rounded-2xl font-mono font-bold text-sm whitespace-nowrap active:scale-[0.98] transition-all focus:outline-none focus:ring-4 focus:ring-red-300/60 crimson-btn-primary">
-                                <i class="ph-bold ph-discord-logo text-lg"></i>
-                                <span>Discord</span>
-                                <i id="copy-discord-icon" class="ph-bold ph-copy text-base opacity-90"></i>
-                            </button>
+                        <!-- My Projects Buttons -->
+                        <div class="space-y-3">
+                            <p class="text-xs font-mono font-bold uppercase tracking-widest text-red-700/85">
+                                My Projects
+                            </p>
+                            <div class="flex flex-wrap items-center gap-3.5">
+                                <a
+                                    href="https://0cfw.github.io/Valuwu/"
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    class="inline-flex items-center justify-center gap-2.5 px-6 sm:px-7 py-3.5 rounded-2xl font-mono font-bold text-sm whitespace-nowrap active:scale-[0.98] transition-all focus:outline-none focus:ring-4 focus:ring-red-300/60 crimson-btn-primary">
+                                    <i class="ph-bold ph-game-controller text-lg"></i>
+                                    <span>Valuwu</span>
+                                    <i class="ph-bold ph-arrow-up-right text-base opacity-90"></i>
+                                </a>
+                                <a
+                                    href="https://0cfw.github.io/mc-searcher/"
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    class="inline-flex items-center justify-center gap-2.5 px-6 sm:px-7 py-3.5 rounded-2xl font-mono font-bold text-sm whitespace-nowrap active:scale-[0.98] transition-all focus:outline-none focus:ring-4 focus:ring-red-300/60 crimson-btn-primary">
+                                    <i class="ph-bold ph-magnifying-glass text-lg"></i>
+                                    <span>MC Searcher</span>
+                                    <i class="ph-bold ph-arrow-up-right text-base opacity-90"></i>
+                                </a>
+                            </div>
                         </div>
                     </div>
 
@@ -220,18 +235,6 @@
             </div>
         </section>
     </main>
-
-    <!-- Toast Notification for Clipboard Copy -->
-    <div
-        id="toast-notification"
-        role="status"
-        aria-live="polite"
-        class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 translate-y-3 transition-all duration-300">
-        <div class="flex items-center gap-2.5 px-4 py-3 rounded-2xl bg-white/95 text-slate-900 border border-red-200 shadow-xl shadow-red-950/10 backdrop-blur-md font-mono text-xs sm:text-sm font-bold whitespace-nowrap">
-            <i class="ph-bold ph-check-circle text-red-600 text-base"></i>
-            <span id="toast-message">copied :P</span>
-        </div>
-    </div>
 
     <!-- Hidden Easter Egg: Full-Screen Console Kernel Panic Overlay -->
     <div
@@ -320,7 +323,6 @@
     <!-- Self-Contained Interactive JavaScript -->
     <script>
         (function() {
-            // 1. Interactive UART Boot / Payload Sequence with Festive Red ASCII Cat & 5-Click Kernel Panic
             const terminalLinesEl = document.getElementById('terminal-lines');
             const payloadStatusEl = document.getElementById('payload-status');
             const rerunBtn = document.getElementById('rerun-payload-btn');
@@ -448,63 +450,6 @@
                     rebootFromPanic();
                 }
             });
-
-            // 2. Copy Discord Username ('hx6i') with Toast Notification ('copied :P')
-            const copyDiscordBtn = document.getElementById('copy-discord-btn');
-            const copyDiscordIcon = document.getElementById('copy-discord-icon');
-            const toastEl = document.getElementById('toast-notification');
-            let toastTimeout = null;
-
-            function showToast() {
-                if (!toastEl) return;
-                clearTimeout(toastTimeout);
-                toastEl.classList.remove('opacity-0', 'translate-y-3');
-                toastEl.classList.add('opacity-100', 'translate-y-0');
-
-                if (copyDiscordIcon) {
-                    copyDiscordIcon.className = 'ph-bold ph-check text-base';
-                }
-
-                toastTimeout = setTimeout(() => {
-                    toastEl.classList.remove('opacity-100', 'translate-y-0');
-                    toastEl.classList.add('opacity-0', 'translate-y-3');
-                    if (copyDiscordIcon) {
-                        copyDiscordIcon.className = 'ph-bold ph-copy text-base opacity-90';
-                    }
-                }, 2600);
-            }
-
-            function copyTextToClipboard(text) {
-                const fallbackCopy = () => {
-                    const tempInput = document.createElement('textarea');
-                    tempInput.value = text;
-                    tempInput.setAttribute('readonly', '');
-                    tempInput.style.position = 'fixed';
-                    tempInput.style.opacity = '0';
-                    document.body.appendChild(tempInput);
-                    tempInput.select();
-                    tempInput.setSelectionRange(0, 99999);
-                    try {
-                        document.execCommand('copy');
-                    } catch (err) {}
-                    document.body.removeChild(tempInput);
-                    showToast();
-                };
-
-                if (navigator.clipboard && navigator.clipboard.writeText) {
-                    navigator.clipboard.writeText(text)
-                        .then(() => showToast())
-                        .catch(() => fallbackCopy());
-                } else {
-                    fallbackCopy();
-                }
-            }
-
-            if (copyDiscordBtn) {
-                copyDiscordBtn.addEventListener('click', () => {
-                    copyTextToClipboard('hx6i');
-                });
-            }
         })();
     </script>
 </body>
